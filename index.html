@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREEKICK: Unreadable</title>
+<meta name="description" content="A soccer game of free kicks only, for Android. The keeper learns your shot, so change it.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --bg: #070b1a; --fg: #e6ebf5; --muted: #9aa6bd; --gold: #f2c752; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 56px; }
+  .hero { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 6px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 32px 0 6px; letter-spacing: 0.01em; }
+  h1 span { color: var(--gold); }
+  .lead { max-width: 40em; margin: 0 0 6px; }
+  .ko { color: var(--muted); margin: 0 0 24px; }
+  .store { display: inline-block; padding: 12px 22px; border: 2px solid var(--gold); border-radius: 6px; color: var(--gold); font-weight: 700; text-decoration: none; }
+  a.store:hover, a.store:focus-visible { background: var(--gold); color: var(--bg); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1f2942; color: var(--muted); font-size: 0.92rem; }
+  footer a { color: var(--fg); }
+  footer p { margin: 4px 0; }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="img/freekick.jpg" width="1024" height="500" alt="FREEKICK: Unreadable - a player strikes a free kick past a three-man wall">
+  <h1>FREEKICK: <span>Unreadable</span></h1>
+  <p class="lead">A soccer game of free kicks only, for Android. Pick where to strike the ball, set the power, and bend it round the wall. The keeper remembers the shots that beat him, so the same kick twice gets read.</p>
+  <p class="ko" lang="ko">프리킥만 하는 3D 축구 게임. 같은 킥은 키퍼가 읽으니 구질을 바꿔 차야 합니다.</p>
+  <!-- launch day: make this a link - <a class="store" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick">Free on Google Play</a> -->
+  <span class="store">On Google Play in December 2026</span>
+
+  <ul class="shots">
+    <li><img src="img/shot_01.jpg" width="960" height="540" loading="lazy" alt="A curling free kick goes round the wall and in"></li>
+    <li><img src="img/shot_03.jpg" width="960" height="540" loading="lazy" alt="The aim screen: strike point on the ball, power gauge and the flight preview"></li>
+    <li><img src="img/shot_04.jpg" width="960" height="540" loading="lazy" alt="Goal: the ball crosses the line past the diving keeper"></li>
+  </ul>
+
+  <footer>
+    <p>Made by Jayheo. Contact: <a href="mailto:blankarchivehq@gmail.com">blankarchivehq@gmail.com</a></p>
+    <p><a href="https://ox8884.github.io/freekick-privacy/">Privacy policy / 개인정보처리방침</a></p>
+  </footer>
+</main>
+</body>
+</html>
