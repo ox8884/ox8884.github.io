@@ -425,9 +425,11 @@ function showLocale(code) {
   all('[data-alt]').forEach(el => { el.alt = copy[el.dataset.alt] })
   all('[data-label]').forEach(el => el.setAttribute('aria-label', copy[el.dataset.label]))
   all('[data-watch], .youtube').forEach(link => { link.href = 'https://www.youtube.com/watch?v=' + videoIDs[code] })
+  const landing = new URLSearchParams(location.search)
+  const source = landing.get('utm_source') === 'youtube' && landing.get('utm_campaign') === 'freekick042' ? 'youtube' : 'ox8884site'
   all('[data-store]').forEach(link => {
     const url = new URL(link.href)
-    const tag = new URLSearchParams({ utm_source: 'ox8884site', utm_medium: link.dataset.store, utm_campaign: 'freekick042', utm_content: code })
+    const tag = new URLSearchParams({ utm_source: source, utm_medium: link.dataset.store, utm_campaign: 'freekick042', utm_content: code })
     url.searchParams.set('referrer', tag.toString())
     url.searchParams.set('hl', regions[code])
     link.href = url.href
