@@ -14,8 +14,22 @@ const translations = {
     "offline": "Free on Android · Play offline",
     "live": "In-game footage",
     "s2": "Stage 2-2",
-    "three": "Three kicks.",
-    "keeper": "One keeper.",
+    "comeback": {
+      "leadLine": "One kick.",
+      "endLine": "To win.",
+      "readAlt": "In stoppage time, choose a corner after the equalizer.",
+      "sameShot": "Left again",
+      "switchSides": "Go right",
+      "firstKick": "The first kick goes left.",
+      "kicks": [
+        ["Where next?", "He’s covering the left now."],
+        ["Left again…", "You pick the same corner."],
+        ["To the right…", "You aim for the other corner."]
+      ],
+      "goal": ["Goal!", "2–1. You caught him leaning left."]
+    },
+    "leadLine": "Three kicks.",
+    "endLine": "One keeper.",
     "sameShot": "Same shot",
     "switchSides": "Switch sides",
     "replayKick": "Replay",
@@ -122,8 +136,22 @@ const translations = {
     "play": "장면 재생",
     "pause": "장면 일시 정지",
     "s2": "스테이지 2-2",
-    "three": "세 번의 킥.",
-    "keeper": "한 명의 키퍼.",
+    "comeback": {
+      "leadLine": "한 골이면",
+      "endLine": "역전.",
+      "readAlt": "추가 시간에 왼쪽으로 동점골을 넣었습니다. 다음 슛의 방향을 고르세요.",
+      "sameShot": "다시 왼쪽",
+      "switchSides": "오른쪽으로",
+      "firstKick": "첫 슛은 왼쪽, 다음 슛은요?",
+      "kicks": [
+        ["이번엔 어디로?", "동점골! 키퍼가 왼쪽을 지켜요."],
+        ["다시 왼쪽…", "동점골을 넣은 구석을 또 노렸어요."],
+        ["오른쪽으로…", "키퍼가 움직인 반대편을 노렸어요."]
+      ],
+      "goal": ["골!", "2–1 역전! 오른쪽을 뚫었어요."]
+    },
+    "leadLine": "세 번의 킥.",
+    "endLine": "한 명의 키퍼.",
     "readAlt": "스테이지 2-2에서 같은 키퍼를 상대로 차는 프리킥",
     "sameShot": "같은 슛 한 번 더",
     "switchSides": "반대로 감아차기",
@@ -226,8 +254,22 @@ const translations = {
     "play": "Reproducir jugada",
     "pause": "Pausar jugada",
     "s2": "Etapa 2-2",
-    "three": "Tres tiros.",
-    "keeper": "Un portero.",
+    "comeback": {
+      "leadLine": "Un gol",
+      "endLine": "para ganar.",
+      "readAlt": "Elige un lado después del empate en el tiempo añadido.",
+      "sameShot": "Otra vez a la izquierda",
+      "switchSides": "A la derecha",
+      "firstKick": "El primer tiro va a la izquierda.",
+      "kicks": [
+        ["¿Dónde tiras?", "Empataste por la izquierda."],
+        ["A la izquierda…", "Apuntas de nuevo al mismo lado."],
+        ["A la derecha…", "Cambias de lado al final."]
+      ],
+      "goal": ["¡Gol!", "¡2-1! Entró por la derecha."]
+    },
+    "leadLine": "Tres tiros.",
+    "endLine": "Un portero.",
     "readAlt": "Tiros libres contra el mismo portero en la etapa 2-2.",
     "sameShot": "Repetir tiro",
     "switchSides": "Cambiar de lado",
@@ -330,8 +372,22 @@ const translations = {
     "play": "Reproduzir lance",
     "pause": "Pausar lance",
     "s2": "Fase 2-2",
-    "three": "Três chutes.",
-    "keeper": "Um goleiro.",
+    "comeback": {
+      "leadLine": "Um gol",
+      "endLine": "pra virar.",
+      "readAlt": "Escolha um canto após empatar nos acréscimos.",
+      "sameShot": "Repetir à esquerda",
+      "switchSides": "Bater à direita",
+      "firstKick": "O primeiro chute vai à esquerda.",
+      "kicks": [
+        ["Onde você chuta?", "Você empatou pela esquerda."],
+        ["Na esquerda…", "Você mira de novo no mesmo canto."],
+        ["Na direita…", "Você troca de canto."]
+      ],
+      "goal": ["Gol!", "2 a 1! Entrou pela direita."]
+    },
+    "leadLine": "Três chutes.",
+    "endLine": "Um goleiro.",
     "readAlt": "Cobranças de falta contra o mesmo goleiro na fase 2-2.",
     "sameShot": "Repetir chute",
     "switchSides": "Trocar de canto",
@@ -442,6 +498,14 @@ const rail = $('.rail')
 const slides = all('[data-slide]')
 const chapters = all('[data-shot]')
 const choices = all('[data-choice]')
+const challenges = all('[data-challenge]')
+const clock = $('.clock')
+const promptLine = $('#call p')
+const landing = new URLSearchParams(location.search)
+// Keep the three-kick challenge promised by previously shared links.
+const oldMatch = landing.get('utm_campaign') === 'freekick042' || landing.get('utm_content') === 'gamedevpromotion'
+let comeback = (landing.get('challenge') || (oldMatch ? '2-2' : '90')) !== '2-2'
+let matchCopy
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const phone = matchMedia('(max-width: 700px)')
 const connection = navigator.connection
@@ -478,7 +542,6 @@ function showLocale(code) {
   all('[data-alt]').forEach(el => { el.alt = copy[el.dataset.alt] })
   all('[data-label]').forEach(el => el.setAttribute('aria-label', copy[el.dataset.label]))
   all('[data-watch], .youtube').forEach(link => { link.href = 'https://www.youtube.com/watch?v=' + videoIDs[code] })
-  const landing = new URLSearchParams(location.search)
   const referrer = landing.get('utm_source')
   const incoming = landing.get('utm_campaign')
   const previous = referrer === 'youtube' && incoming === 'freekick042'
@@ -495,7 +558,7 @@ function showLocale(code) {
   slides.forEach(tab => { tab.lastChild.textContent = copy.slides[tab.dataset.slide][0] })
   showSlide(slide, false)
   chapters.forEach(btn => btn.setAttribute('aria-label', copy.replayKick + ' ' + btn.textContent))
-  showKick()
+  showChallenge()
   for (const clip of activeClips.keys()) syncToggle(clip)
 }
 language.addEventListener('change', () => {
@@ -513,7 +576,8 @@ function stopAndUnload(video) {
   video.load()
 }
 function sourceFor(name, small) {
-  return 'media/' + name + (small ? '-720' : '') + '.mp4?v=' + (name === 'post' ? '43.1' : '42')
+  const version = { post:'43.1', comeback:'43.2' }[name] || '42'
+  return 'media/' + name + (small ? '-720' : '') + '.mp4?v=' + version
 }
 function syncToggle(video) {
   const toggle = activeClips.get(video).toggle
@@ -525,19 +589,65 @@ function syncToggle(video) {
 const kickLength = 131 / 60
 const holdFrames = [119, 248, 368]
 const bar = $('.seek i')
+function showChallenge() {
+  matchCopy = comeback ? copy.comeback : copy
+  challenges.forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.challenge === '90') === comeback)))
+  $('#match-title span').textContent = matchCopy.leadLine
+  $('#match-title em').textContent = matchCopy.endLine
+  read.setAttribute('aria-label', matchCopy.readAlt)
+  read.poster = comeback ? 'media/comeback.jpg?v=43.2' : 'media/read.jpg?v=42'
+  // The left button always aims left. Only the opening goal changes sides.
+  choices.forEach((btn, i) => {
+    const repeat = comeback ? i === 0 : i === 1
+    btn.dataset.choice = repeat ? '1' : '2'
+    btn.querySelector('strong').textContent = repeat ? matchCopy.sameShot : matchCopy.switchSides
+  })
+  showKick()
+}
+challenges.forEach(btn => btn.addEventListener('click', () => {
+  const next = btn.dataset.challenge === '90'
+  if (next === comeback) return
+  cancelAnimationFrame(progressFrame)
+  stopAndUnload(read)
+  comeback = next
+  chapter = 0
+  kickFinished = false
+  activeClips.get(read).manual = null
+  bar.style.transform = 'scaleX(0)'
+  const url = new URL(location.href)
+  url.searchParams.set('challenge', btn.dataset.challenge)
+  url.hash = 'match'
+  if (location.protocol !== 'file:') history.replaceState(null, '', url)
+  showChallenge()
+  refreshClips()
+}))
+// Goal-line frames from the two shots in the 60 fps stoppage-time cut.
+function showClock(frame) {
+  let text = '0' + (chapter + 1) + ' / 03'
+  if (comeback) {
+    if (chapter === 0) {
+      const level = frame >= 85
+      text = level ? '90+2′  1–1' : '90+2′  0–1'
+      const line = level ? matchCopy.kicks[0][1] : matchCopy.firstKick
+      if (!read.error && promptLine.textContent !== line) promptLine.textContent = line
+    } else text = chapter === 2 && frame >= 351 ? '90+3′  2–1' : '90+3′  1–1'
+  }
+  if (clock.textContent !== text) clock.textContent = text
+}
 function showKick() {
   const result = kickFinished && chapter !== 0 && !read.error
-  let [title, detail] = read.error ? copy.clipError : copy.kicks[chapter]
-  if (result) [title, detail] = chapter === 1 ? copy.save : copy.goal
+  let [title, detail] = read.error ? copy.clipError : matchCopy.kicks[chapter]
+  if (result) [title, detail] = chapter === 1 ? copy.save : matchCopy.goal
   $('#call h3').textContent = title
-  $('#call p').textContent = detail
+  if (!comeback || chapter !== 0 || read.error) promptLine.textContent = detail
   $('.match-actions .get').hidden = !result
   chapters.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === chapter)))
   choices.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.choice) === chapter)))
-  $('.clock').textContent = '0' + (chapter + 1) + ' / 03'
+  showClock(kickFinished ? holdFrames[chapter] : Math.floor(read.currentTime * 60))
 }
 function paintProgress() {
   if (!kickFinished && !read.seeking && read.readyState >= 2) {
+    if (comeback) showClock(Math.floor(read.currentTime * 60))
     const start = chapter * kickLength
     const end = holdFrames[chapter] / 60
     const progress = (read.currentTime - start) / (end - start)
@@ -563,7 +673,7 @@ read.addEventListener('pause', () => {
 function playClip(video) {
   const state = activeClips.get(video)
   if (!video.hasAttribute('src') || video.error) {
-    video.src = video === teaser ? 'media/teaser.mp4?v=43' : sourceFor('read', compact())
+    video.src = video === teaser ? 'media/teaser.mp4?v=43' : sourceFor(comeback ? 'comeback' : 'read', compact())
   }
   if (video.ended) video.currentTime = 0
   state.blocked = false

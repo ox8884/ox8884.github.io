@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/barlow-extra-italic.woff2">
 <link rel="preload" as="image" href="img/keyart-1600.jpg" imagesrcset="img/keyart-960.jpg 960w, img/keyart-1600.jpg 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="game.css?v=43.1">
+<link rel="stylesheet" href="game.css?v=43.2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org", "@type": "VideoGame", "name": "FREEKICK: Unreadable Soccer",
@@ -39,7 +39,7 @@
   }
 }
 </script>
-<script src="game.js?v=43.1" defer></script>
+<script src="game.js?v=43.2" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -102,28 +102,31 @@
   </section>
   <section id="match" class="wrap section match" aria-labelledby="match-title">
     <div class="intro">
-      <p class="eyebrow" data-t="s2">Stage 2-2</p>
-      <h2 id="match-title"><span data-t="three">Three kicks.</span> <em data-t="keeper">One keeper.</em></h2>
+      <div class="challenges" role="group" data-label="navPlay" aria-label="Pick a corner">
+        <button type="button" data-challenge="90" aria-controls="read" aria-pressed="true">90+3′</button>
+        <button type="button" data-challenge="2-2" aria-controls="read" aria-pressed="false" data-t="s2">Stage 2-2</button>
+      </div>
+      <h2 id="match-title"><span>One kick.</span> <em>To win.</em></h2>
     </div>
     <div class="match-screen">
-      <video id="read" width="1920" height="1080" playsinline muted preload="none" poster="media/read.jpg?v=42" data-label="readAlt" aria-label="Free kicks against the same keeper in Stage 2-2." aria-describedby="call"></video>
+      <video id="read" width="1920" height="1080" playsinline muted preload="none" aria-label="In stoppage time, choose a corner after the equalizer." aria-describedby="call"></video>
       <button type="button" class="toggle" data-toggle="read" aria-label="Play clip" data-label="play"><i class="play"></i></button>
-      <span class="clock" aria-hidden="true">01 / 03</span>
+      <span class="clock" aria-hidden="true">90+2′  0–1</span>
       <div class="seek" aria-hidden="true"><i></i></div>
     </div>
     <div class="duel">
       <div id="call" role="status" aria-atomic="true">
         <h3>Where next?</h3>
-        <p>You scored top right. He remembers.</p>
+        <p>The first kick goes left.</p>
       </div>
       <div class="choices" role="group" aria-labelledby="call">
-        <button type="button" data-choice="2" aria-controls="read" aria-pressed="false">
-          <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44Q49 18 15 11"/><circle cx="15" cy="11" r="4"/></svg>
-          <strong data-t="switchSides">Switch sides</strong>
-        </button>
         <button type="button" data-choice="1" aria-controls="read" aria-pressed="false">
+          <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44Q49 18 15 11"/><circle cx="15" cy="11" r="4"/></svg>
+          <strong>Left again</strong>
+        </button>
+        <button type="button" data-choice="2" aria-controls="read" aria-pressed="false">
           <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44L65 11"/><circle cx="65" cy="11" r="4"/></svg>
-          <strong data-t="sameShot">Same shot</strong>
+          <strong>Go right</strong>
         </button>
       </div>
       <div class="match-actions">
