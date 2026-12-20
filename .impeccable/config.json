@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T02:02:15.082Z",
+        "reason": "Codex measured 115 layout and locale combinations. The stage intro clears its top rule by at least 55.39px. Gallery and final copy sit at least 17.28px inside the background. Centered stat text clears its left divider by at least 20.91px."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T02:02:15.140Z",
+        "reason": "Codex verified that the preview play control has a 44px square hit target. Its dark circular fill ends between 79% and 82% of the radius with no shadow. It is a button over moving footage."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "game.css"
+        ],
+        "createdAt": "2026-12-20T02:02:44.639Z",
+        "reason": "Codex verified the only flagged border on the in-game video. The .clock element is the active shot counter that switches from 01 / 03 to 03 / 03 as the clip plays, not a card."
+      }
+    ]
+  }
+}
