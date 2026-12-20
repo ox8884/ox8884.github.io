@@ -3,299 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FREEKICK: Unreadable Soccer, a free kick game for Android</title>
-<meta name="description" content="A 3D football game of free kicks only. Curl it, dip it, knuckle it. The keeper remembers the shots that beat him, so change it. Free on Google Play.">
+<title>FREEKICK: Unreadable Soccer | Free kick game for Android</title>
+<meta name="description" content="Beat a keeper who learns your shots. Bend free kicks past the wall, take on a daily rival and save your goals as videos. Play FREEKICK free on Android.">
+<meta name="theme-color" content="#080f20">
+<link rel="canonical" href="https://ox8884.github.io/">
 <link rel="icon" href="img/icon-96.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ox8884.github.io/">
 <meta property="og:title" content="FREEKICK: Unreadable Soccer">
-<meta property="og:description" content="A football game of free kicks only. The keeper learns your shot, so change it. Free on Google Play.">
-<meta property="og:image" content="https://ox8884.github.io/img/keyart-1600.jpg">
+<meta property="og:description" content="One goal. One save. One kick left. Watch the 22-second gameplay trailer and play free on Android.">
+<meta property="og:image" content="https://ox8884.github.io/media/cover-en.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A goalkeeper stretches for a free kick headed for the top corner in FREEKICK.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/barlow-extra-italic.woff2">
 <link rel="preload" as="image" href="img/keyart-1600.jpg" imagesrcset="img/keyart-960.jpg 960w, img/keyart-1600.jpg 1600w" imagesizes="100vw">
-<style>
-/* Hallmark · macrostructure: Photographic · tone: matchday broadcast · anchor hue: gold 88 on navy 268
- * genre: playful (sport) · theme: custom, preserved from the game (navy paper, kit gold, Barlow Condensed from the in-game UI)
- * nav: N1a (two destinations only: the game, the store) · footer: Ft5 statement · enrichment: real gameplay clips + key art
- * pre-emit critique: P4 H5 E4 S5 R4 V4
- */
-:root {
-  --color-paper: oklch(15% 0.035 268);
-  --color-paper-2: oklch(19% 0.04 266);
-  --color-ink: oklch(95% 0.012 262);
-  --color-muted: oklch(74% 0.03 262);
-  --color-rule: oklch(30% 0.04 265);
-  --color-accent: oklch(84% 0.145 88);
-  --color-accent-ink: oklch(18% 0.04 268);
-  --color-scrim: oklch(12% 0.035 268 / 0.86);
-  --color-scrim-0: oklch(12% 0.035 268 / 0);
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Barlow", system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
-  --text-display: clamp(3.5rem, 1.6rem + 8vw, 8.5rem);
-  --text-display-sub: clamp(1.47rem, 0.67rem + 3.36vw, 3.57rem);
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  --space-3xl: 7rem;
-  --radius: 4px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --measure: 36rem;
+<link rel="stylesheet" href="game.css?v=42">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "VideoGame", "name": "FREEKICK: Unreadable Soccer",
+  "gamePlatform": "Android", "operatingSystem": "Android", "genre": "Sports",
+  "url": "https://ox8884.github.io/", "image": "https://ox8884.github.io/img/keyart-1600.jpg",
+  "author": {"@type": "Person", "name": "Jayheo"},
+  "installUrl": "https://play.google.com/store/apps/details?id=com.jayheo.freekick",
+  "inLanguage": ["en","ko","es","pt-BR"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "trailer": {
+    "@type": "VideoObject", "name": "FREEKICK: Unreadable Soccer | Gameplay trailer",
+    "description": "A knuckleball beats the keeper. He saves the second. A curler decides the match.",
+    "thumbnailUrl": "https://ox8884.github.io/media/cover-en.jpg", "duration": "PT22S",
+    "contentUrl": "https://ox8884.github.io/media/trailer-en.mp4",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/tk0HOOm7crM", "uploadDate": "2026-12-19"
+  }
 }
-* { box-sizing: border-box; }
-html, body { overflow-x: clip; }
-body {
-  margin: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font: 400 var(--text-base)/1.6 var(--font-body);
-  -webkit-font-smoothing: antialiased;
-}
-img, video { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 800; font-style: normal; line-height: 0.95; margin: 0; text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: anywhere; min-width: 0; }
-p { margin: 0; }
-
-/* top bar */
-.bar { position: absolute; inset: 0 0 auto 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) clamp(var(--space-md), 4vw, var(--space-xl)); }
-.bar a { text-decoration: none; white-space: nowrap; }
-.mark { display: flex; align-items: center; gap: var(--space-xs); font: 800 var(--text-lg)/1 var(--font-display); letter-spacing: 0.04em; }
-.mark img { width: 32px; height: 32px; border-radius: 7px; }
-.bar .get { font: 800 var(--text-sm)/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-ink); background: var(--color-accent); padding: var(--space-xs) var(--space-md); border-radius: var(--radius); transition: transform var(--dur-fast) var(--ease-out); }
-.bar .get:hover { transform: translateY(-1px); }
-
-/* hero */
-.hero { position: relative; }
-.hero > img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 70% 40%; }
-@media (min-width: 600px) { .hero > img { aspect-ratio: 16 / 9; object-position: 60% 30%; } }
-.hero-copy { padding: var(--space-lg) clamp(var(--space-md), 4vw, var(--space-xl)) var(--space-2xl); }
-.hero h1 { font-size: var(--text-display); color: var(--color-accent); }
-.hero h1 span { display: block; color: var(--color-ink); font-size: var(--text-display-sub); letter-spacing: 0.06em; margin-top: var(--space-xs); }
-.hero .lede { max-width: 30rem; margin-top: var(--space-lg); font-size: var(--text-lg); line-height: 1.45; }
-.cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
-.badge { display: inline-block; border-radius: 8px; transition: transform var(--dur-fast) var(--ease-out); }
-.badge img { width: 188px; height: auto; }
-.badge:hover { transform: translateY(-2px); }
-.badge:active { transform: translateY(0); }
-.fine { color: var(--color-muted); font-size: var(--text-sm); }
-
-@media (min-width: 900px) {
-  .hero > img { height: min(92vh, 56.25vw); aspect-ratio: auto; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--color-scrim) 0%, var(--color-scrim-0) 55%), linear-gradient(to right, var(--color-scrim) 0%, var(--color-scrim-0) 48%); pointer-events: none; }
-  .hero-copy { position: absolute; left: 0; bottom: 0; z-index: 1; padding-bottom: var(--space-xl); }
-}
-
-/* text bands */
-.band { padding: var(--space-2xl) clamp(var(--space-md), 4vw, var(--space-xl)); }
-@media (min-width: 900px) { .band { padding-block: var(--space-3xl); } }
-.band p { max-width: var(--measure); font-size: var(--text-xl); line-height: 1.35; font-weight: 500; }
-.band p + p { margin-top: var(--space-lg); }
-.band .ko { font-size: var(--text-base); color: var(--color-muted); font-weight: 400; }
-.band strong { color: var(--color-accent); font-weight: 600; }
-.band.right { display: flex; justify-content: flex-end; }
-
-/* photo folds: the image is the section, text is a caption */
-.fold { position: relative; margin: 0; }
-.fold > img, .fold > video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-paper-2); }
-.fold > video { aspect-ratio: 1280 / 616; }
-.fold figcaption { padding: var(--space-md) clamp(var(--space-md), 4vw, var(--space-xl)) var(--space-xl); max-width: 34rem; }
-.tag { display: block; font: 600 var(--text-sm)/1.2 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-xs); }
-.fold figcaption p { color: var(--color-ink); }
-@media (min-width: 900px) {
-  .fold figcaption { position: absolute; left: clamp(var(--space-md), 4vw, var(--space-xl)); bottom: var(--space-xl); padding: var(--space-md) var(--space-lg); background: var(--color-scrim); border-left: 3px solid var(--color-accent); max-width: 26rem; }
-  .fold.cap-right figcaption { left: auto; right: clamp(var(--space-md), 4vw, var(--space-xl)); }
-  .fold.cap-top figcaption { bottom: auto; top: var(--space-xl); }
-}
-
-/* screenshot folds: the game's own HUD is busy, so the caption sits beside the picture, never on it */
-.shot { margin: 0; display: grid; gap: var(--space-md); padding: var(--space-2xl) clamp(var(--space-md), 4vw, var(--space-xl)); align-items: end; }
-.shot img { width: 100%; border-radius: var(--radius); }
-.shot figcaption { max-width: 22rem; padding-bottom: var(--space-xs); }
-@media (min-width: 900px) {
-  .shot { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--space-xl); }
-  .shot.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
-  .shot.flip img { order: 2; }
-}
-
-/* the facts sheet */
-.sheet { padding: var(--space-3xl) clamp(var(--space-md), 4vw, var(--space-xl)); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
-.sheet h2 { font-size: var(--text-xl); color: var(--color-muted); letter-spacing: 0.08em; }
-.sheet dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); margin: var(--space-xl) 0 0; }
-.sheet dt { font: 800 clamp(3rem, 2rem + 4vw, 5.5rem)/0.9 var(--font-display); color: var(--color-accent); font-variant-numeric: tabular-nums; }
-.sheet dd { margin: var(--space-xs) 0 0; color: var(--color-ink); max-width: 16rem; }
-@media (min-width: 900px) { .sheet dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.modes { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); max-width: 60rem; }
-.modes li { padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
-.modes b { font: 800 var(--text-lg)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; display: block; }
-.modes span { color: var(--color-muted); }
-@media (min-width: 700px) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); } }
-
-/* trailer */
-.trailer { padding: var(--space-3xl) clamp(var(--space-md), 4vw, var(--space-xl)) 0; }
-.trailer h2 { font-size: var(--text-xl); margin-bottom: var(--space-lg); }
-.player { position: relative; display: block; width: 100%; max-width: 64rem; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--color-paper-2); cursor: pointer; color: var(--color-ink); }
-.player img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity var(--dur-fast) var(--ease-out); }
-.player:hover img { opacity: 0.85; }
-.player .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: var(--color-accent); display: grid; place-items: center; }
-.player .play::before { content: ""; margin-left: 6px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent var(--color-accent-ink); }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-div.player { cursor: default; }
-
-/* closing */
-.close { padding: var(--space-3xl) clamp(var(--space-md), 4vw, var(--space-xl)) var(--space-2xl); }
-.close h2 { font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem); max-width: 14ch; }
-.close h2 span { color: var(--color-accent); }
-.close .fine { max-width: var(--measure); margin-top: var(--space-lg); }
-footer { padding: var(--space-xl) clamp(var(--space-md), 4vw, var(--space-xl)) var(--space-2xl); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); }
-footer a { color: var(--color-ink); white-space: nowrap; }
-
-@media (prefers-reduced-motion: reduce) {
-  .badge, .player img { transition: none; }
-  .badge:hover { transform: none; }
-}
-</style>
+</script>
+<script src="game.js?v=42" defer></script>
 </head>
-<body>
-
-<header class="bar">
-  <a class="mark" href="./"><img src="img/icon-96.png" width="32" height="32" alt="">FREEKICK</a>
-  <a class="get" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtopbar">Google Play</a>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<a href="#match" class="skip" data-t="skip">Skip to gameplay</a>
+<header class="mast">
+  <nav class="wrap" aria-label="FREEKICK">
+    <a class="logo" href="#top" aria-label="FREEKICK: Unreadable"><img src="img/icon-96.png" width="46" height="46" alt=""><span>FREEKICK<small>UNREADABLE</small></span></a>
+    <a class="nav-item" href="#match" data-t="navPlay">Gameplay</a>
+    <a class="nav-item" href="#gallery" data-t="navGame">Inside the game</a>
+    <label class="locale">
+      <svg aria-hidden="true"><use href="#globe"/></svg>
+      <span id="lang-tag" aria-hidden="true">EN</span><span class="down"></span>
+      <select aria-label="Language" id="language" data-label="language">
+        <option value="en" lang="en">English (US)</option>
+        <option value="uk" lang="en-GB">English (UK)</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt" lang="pt-BR">Português (BR)</option>
+      </select>
+    </label>
+    <a class="get" data-store="topbar" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtopbar%26utm_campaign%3Dfreekick042"><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <img src="img/keyart-1600.jpg" srcset="img/keyart-960.jpg 960w, img/keyart-1600.jpg 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="A striker in a navy kit bends a free kick over a jumping four-man wall toward the top corner.">
-    <div class="hero-copy">
-      <h1>FREEKICK <span>Unreadable</span></h1>
-      <p class="lede">A football game of free kicks only. The keeper remembers every shot that beat him, so the same kick twice gets saved.</p>
-      <div class="cta">
-        <a class="badge" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dhero"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
-        <span class="fine">Free · Android · plays offline</span>
+  <section class="hero" aria-labelledby="headline">
+    <div class="art">
+      <img src="img/keyart-1600.jpg" srcset="img/keyart-960.jpg 960w, img/keyart-1600.jpg 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="">
+    </div>
+    <div class="hero-inner wrap">
+      <div class="copy">
+        <p class="eyebrow" data-t="sport">3D free kick soccer</p>
+        <h1 id="headline"><span data-t="line1">Beat the</span> <em data-t="line2">keeper.</em></h1>
+        <p class="lead" data-t="lead">The keeper remembers how you scored. With one kick left, can you fool him twice?</p>
+        <div class="actions">
+          <a class="badge" data-store="hero" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dhero%26utm_campaign%3Dfreekick042"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" data-alt="install"></a>
+          <a href="https://www.youtube.com/watch?v=tk0HOOm7crM" class="watch" data-watch><i class="play" aria-hidden="true"></i><span data-t="watch">Watch trailer</span><small>0:22</small></a>
+        </div>
+        <p class="facts" data-t="offline">Free on Android · Play offline</p>
       </div>
+      <div class="preview">
+        <a href="https://www.youtube.com/watch?v=tk0HOOm7crM" data-watch data-label="watch" aria-label="Watch trailer" class="preview-link">
+          <video id="teaser" width="800" height="450" muted playsinline loop preload="none" poster="media/teaser.jpg" aria-hidden="true"></video>
+          <span class="preview-label"><i></i><span data-t="live">In-game footage</span></span>
+          <span class="open-video"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </a>
+        <button type="button" data-toggle="teaser" class="toggle" data-label="play" aria-label="Play clip"><i class="play"></i></button>
+      </div>
+      <a href="#match" class="scroll" aria-label="Gameplay" data-label="navPlay"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
-
-  <div class="band">
-    <p>You don't play the match. You get the one kick at the end of it: the 90th minute, a wall of four, and a keeper who has watched your last ten shots.</p>
-    <p class="ko" lang="ko">프리킥만 하는 3D 축구 게임. 같은 킥은 키퍼가 읽으니 구질을 바꿔 차야 합니다.</p>
-  </div>
-
-  <figure class="shot">
-    <img src="img/aim-1280.jpg" srcset="img/aim-800.jpg 800w, img/aim-1280.jpg 1280w" sizes="(min-width: 900px) 72vw, 100vw" width="1280" height="720" loading="lazy" alt="The aim screen: aim ring on the goal, the strike point on the ball, a power gauge and the predicted flight over the wall.">
-    <figcaption><span class="tag">Stage 2-4 · 90' · 30.5 m</span><p>Put the ring on the goal, pick where to hit the ball, set the power. Low and to the side curls it. Through the middle knuckles it. Over the top dips it.</p></figcaption>
-  </figure>
-
-  <figure class="fold cap-right">
-    <video data-auto muted loop playsinline preload="none" poster="media/knuckle.jpg" width="1280" height="616" aria-label="Number 9 hits a knuckleball over the wall; it wobbles and beats the diving keeper."><source src="media/knuckle.mp4" type="video/mp4"></video>
-    <figcaption><span class="tag">Knuckleball</span><p>Hit it hard and dead centre. No spin, so it wobbles late and the keeper guesses.</p></figcaption>
-  </figure>
-
-  <div class="band right">
-    <p>Keepers here <strong>learn</strong>. Score top right with a curler and the next one leans that way before you've hit it. So you mix it up: curlers, outside-foot shots, knuckleballs, dips, chips and low drives under a jumping wall.</p>
-  </div>
-
-  <figure class="fold">
-    <video data-auto muted loop playsinline preload="none" poster="media/read.jpg" width="1280" height="616" aria-label="A dipping shot goes in. The same shot again, and the keeper is already there to save it."><source src="media/read.mp4" type="video/mp4"></video>
-    <figcaption><span class="tag">Same kick again</span><p>First time it's a goal. Second time he's already moving.</p></figcaption>
-  </figure>
-
-  <figure class="shot flip">
-    <img src="img/reading-1280.jpg" srcset="img/reading-800.jpg 800w, img/reading-1280.jpg 1280w" sizes="(min-width: 900px) 72vw, 100vw" width="1280" height="720" loading="lazy" alt="A warning on the aim screen reads: Keeper's reading your Curler, level 1, high.">
-    <figcaption><span class="tag">Keeper's reading your Curler · Lv 1</span><p>The game tells you when you've become predictable. What you do about it is up to you.</p></figcaption>
-  </figure>
-
-  <figure class="shot">
-    <img src="img/notebook-1280.jpg" srcset="img/notebook-800.jpg 800w, img/notebook-1280.jpg 1280w" sizes="(min-width: 900px) 72vw, 100vw" width="1280" height="720" loading="lazy" alt="The keeper's notebook: player type Banana Artisan, Curler 70 percent, unreadable index 51 of 100, grade C.">
-    <figcaption><span class="tag">Oren's notebook</span><p>Rival keeper Max Oren writes you down. After ten kicks he gives you a type, like Banana Artisan or Corner Addict, and a grade from D to S for how hard you are to read.</p></figcaption>
-  </figure>
-
-  <figure class="fold cap-right">
-    <video data-auto muted loop playsinline preload="none" poster="media/dip.jpg" width="1280" height="616" aria-label="Number 23 lifts a shot over the wall in the rain; it drops under the bar past the keeper."><source src="media/dip.mp4" type="video/mp4"></video>
-    <figcaption><span class="tag">Drop shot · rain</span><p>Over the wall, then down under the bar.</p></figcaption>
-  </figure>
-
-  <section class="sheet" aria-labelledby="whats-in">
-    <h2 id="whats-in">What's in it</h2>
-    <dl>
-      <div><dt>32</dt><dd>story stages over 2 seasons and 8 chapters</dd></div>
-      <div><dt>12</dt><dd>kickers, each with a style of their own</dd></div>
-      <div><dt>8</dt><dd>balls that fly differently, from Classic 32 to Flutter</dd></div>
-      <div><dt>6</dt><dd>shot types: curl, outside foot, knuckle, drop, chip, low</dd></div>
-      <div><dt>32</dt><dd>achievements, plus a ball book</dd></div>
-      <div><dt>4</dt><dd>languages: English, Korean, Spanish, Portuguese</dd></div>
-    </dl>
-    <ul class="modes">
-      <li><b>Keeper mode</b><span>Swap sides. Read the kicker's body, pick a side, dive. Beat all 12 in the Gauntlet.</span></li>
-      <li><b>Daily free kick</b><span>Five new kicks every day, three missions on top.</span></li>
-      <li><b>Weekly cup</b><span>The same three runs all week. Chase your best.</span></li>
-      <li><b>Survival</b><span>The spot moves back a metre after every goal.</span></li>
-    </ul>
-  </section>
-
-  <figure class="shot flip">
-    <img src="img/story-1280.jpg" srcset="img/story-800.jpg 800w, img/story-1280.jpg 1280w" sizes="(min-width: 900px) 72vw, 100vw" width="1280" height="720" loading="lazy" alt="Prologue scene in the rain: the commentator says the kicker retired that same day and works as a coach now.">
-    <figcaption><span class="tag">Prologue · the kick that was read</span><p>Seven years ago "The Iron Wall" Max Oren read your last kick and ended your career. Now you run the free kicks at Mirage FC, from the relegation zone to the Atlas Cup final.</p></figcaption>
-  </figure>
-
-  <section class="trailer" aria-labelledby="trailer-h">
-    <h2 id="trailer-h">Trailer</h2>
-    <button class="player" type="button" data-yt="dL-JPRpemQo" aria-label="Play the FREEKICK trailer (loads YouTube)">
-      <img src="media/trailer.jpg" width="1280" height="620" loading="lazy" alt="">
-      <span class="play" aria-hidden="true"></span>
-    </button>
-  </section>
-
-  <section class="close">
-    <h2>Free on <span>Google Play</span></h2>
-    <div class="cta">
-      <a class="badge" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dfooter"><img src="img/google-play-badge.png" width="564" height="168" loading="lazy" alt="Get it on Google Play"></a>
+  <section id="match" class="wrap section match" aria-labelledby="match-title">
+    <div class="intro">
+      <p class="eyebrow" data-t="s2">Stage 2-2</p>
+      <h2 id="match-title"><span data-t="three">Three kicks.</span> <em data-t="keeper">One keeper.</em></h2>
     </div>
-    <p class="fine">Has ads: a full-screen ad between results, and rewarded ads only when you choose to watch one. A one-time "Remove ads" purchase turns the full-screen ones off. Points can't be bought with money.</p>
+    <div class="match-screen">
+      <video id="read" width="1920" height="1080" playsinline muted preload="none" poster="media/read.jpg?v=42" data-label="readAlt" aria-label="A knuckleball goal, a save, then a curling goal into the other corner."></video>
+      <button type="button" class="toggle" data-toggle="read" aria-label="Play clip" data-label="play"><i class="play"></i></button>
+      <span class="clock" aria-hidden="true">01 / 03</span>
+      <div class="seek" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="chapters" role="group" aria-labelledby="match-title">
+      <button type="button" aria-pressed="true" data-shot="0"><b>01</b><span><strong data-t="shot1">Top corner</strong><small data-t="why1">Strike through the centre. The ball wobbles past the keeper.</small></span></button>
+      <button type="button" aria-pressed="false" data-shot="1"><b>02</b><span><strong data-t="shot2">Read and saved</strong><small data-t="why2">Same spot, same knuckleball. This time he gets there.</small></span></button>
+      <button type="button" aria-pressed="false" data-shot="2"><b>03</b><span><strong data-t="shot3">Switch corners</strong><small data-t="why3">Change the contact point. Curl it left for the winner.</small></span></button>
+    </div>
+  </section>
+  <section class="gallery section" id="gallery" aria-labelledby="game-title">
+    <div class="wrap">
+      <p class="eyebrow" data-t="navGame">Inside the game</p>
+      <div class="gallery-head">
+        <h2 id="game-title"><span data-t="style">Find your</span> <em data-t="shot">shot.</em></h2>
+        <div class="arrows">
+          <button data-dir="-1" data-label="prev" aria-label="Previous scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-dir="1" data-label="next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" role="group" aria-labelledby="game-title">
+        <button data-slide="replay" aria-pressed="true">Shot analysis</button>
+        <button data-slide="aim">Aiming</button>
+        <button data-slide="knuckle"><i class="play"></i>Knuckleball</button>
+        <button data-slide="dip"><i class="play"></i>Drop shot</button>
+        <button data-slide="reading">Keeper alert</button>
+        <button data-slide="notebook">Notebook</button>
+        <button data-slide="rival">Daily rival</button>
+        <button data-slide="cup">Weekly Cup</button>
+        <button data-slide="story">Story</button>
+      </div>
+      <figure class="scene">
+        <div class="picture" id="gallery-media">
+          <button type="button" class="zoom" aria-label="Enlarge gameplay screenshot" data-label="zoom">
+            <img id="still" src="img/replay-1280.jpg" width="1280" height="720" loading="lazy" alt="Blue Bolt in a replay with the shot contact point, speed and spin.">
+            <span class="open-video"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <video hidden width="1920" height="1080" muted playsinline controls preload="none" id="skill"></video>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span class="count">01 / 09</span>
+          <h3>See how it bent.</h3>
+          <p>Replay the strike with contact, speed and spin on screen. Save your goal as a video.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="stats wrap">
+    <div><b>32</b><span data-t="stages">Story stages</span></div>
+    <div><b>12</b><span data-t="players">Kickers</span></div>
+    <div><b>8</b><span data-t="balls">Match balls</span></div>
+    <div><b>6</b><span data-t="types">Shot types</span></div>
+  </div>
+  <section class="finish" aria-labelledby="last">
+    <img src="img/celebration.jpg" alt="" loading="lazy" width="1600" height="900">
+    <div class="wrap">
+      <p class="eyebrow">Mirage FC</p>
+      <h2 id="last" data-t="yours">Your turn.</h2>
+      <p data-t="last">Start a comeback from 1–0 down. Three kicks against today's rival.</p>
+      <a class="badge" data-store="footer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dfooter%26utm_campaign%3Dfreekick042"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" loading="lazy" data-alt="install"></a>
+    </div>
   </section>
 </main>
-
-<footer>
-  <span>Made by Jayheo</span>
+<footer class="wrap">
+  <a class="logo" href="#top">FREEKICK</a>
+  <span>© Jayheo</span>
   <a href="mailto:blankarchivehq@gmail.com">blankarchivehq@gmail.com</a>
-  <a href="https://ox8884.github.io/freekick-privacy/">Privacy policy / 개인정보처리방침</a>
+  <a href="https://ox8884.github.io/freekick-privacy/" data-t="privacy">Privacy policy</a>
+  <p data-t="ads">Contains ads and one optional purchase to remove full-screen ads. Rewarded ads are optional. Points are earned in the game.</p>
 </footer>
-
-<script>
-(function () {
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('video[data-auto]').forEach(function (v) {
-    if (still || !('IntersectionObserver' in window)) { v.controls = true; return; }
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () { v.controls = true; }); } else { v.pause(); } });
-    }, { threshold: 0.35 }).observe(v);
-  });
-  document.querySelectorAll('[data-yt]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var box = document.createElement('div'), f = document.createElement('iframe');
-      box.className = 'player';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
-      f.title = 'FREEKICK trailer';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      box.appendChild(f);
-      b.replaceWith(box);
-      f.focus();
-    }, { once: true });
-  });
-})();
-</script>
+<dialog aria-labelledby="viewer-title" id="viewer">
+  <div class="viewer-nav">
+    <h2 id="viewer-title">FREEKICK</h2>
+    <button class="close" type="button" data-label="close" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="viewer-media">
+    <img hidden alt="" width="1280" height="720">
+    <video controls playsinline preload="none" width="1920" height="1080" id="trailer">
+      <track kind="captions" label="English" srclang="en" src="media/sounds-en.vtt">
+      <track kind="captions" label="한국어" srclang="ko" src="media/sounds-ko.vtt">
+      <track kind="captions" label="Español" srclang="es" src="media/sounds-es.vtt">
+      <track kind="captions" label="Português" srclang="pt-BR" src="media/sounds-pt.vtt">
+    </video>
+  </div>
+  <p class="error" role="status" hidden></p>
+  <div class="viewer-actions">
+    <a class="youtube" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=tk0HOOm7crM">YouTube <svg aria-hidden="true"><use href="#go"/></svg></a>
+    <select id="quality" aria-label="Video quality" data-label="quality">
+      <option value="auto" data-t="auto">Auto</option><option value="1080">1080p60</option><option value="720">720p60</option><option value="540">540p60</option>
+    </select>
+    <a class="get" data-store="trailer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtrailer%26utm_campaign%3Dfreekick042"><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+  </div>
+</dialog>
 </body>
 </html>
