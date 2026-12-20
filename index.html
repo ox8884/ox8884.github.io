@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/barlow-extra-italic.woff2">
 <link rel="preload" as="image" href="img/keyart-1600.jpg" imagesrcset="img/keyart-960.jpg 960w, img/keyart-1600.jpg 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="game.css?v=43.0">
+<link rel="stylesheet" href="game.css?v=43.1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org", "@type": "VideoGame", "name": "FREEKICK: Unreadable Soccer",
@@ -39,7 +39,7 @@
   }
 }
 </script>
-<script src="game.js?v=43.0" defer></script>
+<script src="game.js?v=43.1" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -151,6 +151,7 @@
       <div class="rail" role="group" aria-labelledby="game-title">
         <button data-slide="replay" aria-pressed="true">Shot analysis</button>
         <button data-slide="aim">Aiming</button>
+        <button data-slide="post" id="post-cam"><i class="play"></i>Post cam</button>
         <button data-slide="knuckle"><i class="play"></i>Knuckleball</button>
         <button data-slide="dip"><i class="play"></i>Drop shot</button>
         <button data-slide="reading">Keeper alert</button>
@@ -168,9 +169,16 @@
           <video hidden width="1920" height="1080" muted playsinline controls preload="none" id="skill"></video>
         </div>
         <figcaption aria-live="polite" aria-atomic="true">
-          <span class="count">01 / 09</span>
+          <span class="count">01 / 10</span>
           <h3>See how it bent.</h3>
           <p>Replay the strike with contact, speed and spin on screen. Save your goal as a video.</p>
+          <div id="angles" hidden>
+            <button id="freeze" type="button" aria-controls="skill" data-t="freeze">Freeze at the glove</button>
+            <button id="angle" type="button" aria-controls="skill">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h15l-4-4m5 12H5l4 4"/></svg>
+              <span>Post cam</span>
+            </button>
+          </div>
         </figcaption>
       </figure>
     </div>

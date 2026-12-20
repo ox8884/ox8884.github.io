@@ -48,6 +48,8 @@ const translations = {
     "readAlt": "Free kicks against the same keeper in Stage 2-2.",
     "trailer": "FREEKICK gameplay trailer",
     "error": "Video unavailable. Watch the trailer on YouTube.",
+    "freeze": "Freeze at the glove",
+    "broadcast": "Broadcast",
     "slides": {
       "replay": [
         "Shot analysis",
@@ -58,6 +60,11 @@ const translations = {
         "Aiming",
         "Start with a target.",
         "Place the ring on goal, choose where to hit the ball and time the power gauge. The dotted line shows your starting direction."
+      ],
+      "post": [
+        "Post cam",
+        "Did he get a touch?",
+        "Freeze the ball by the keeper’s glove. Switch to the post cam to see the same instant from inside the goal."
       ],
       "knuckle": [
         "Knuckleball",
@@ -145,6 +152,8 @@ const translations = {
     "close": "닫기",
     "trailer": "프리킥 게임플레이 예고편",
     "error": "재생할 수 없습니다. YouTube에서 예고편을 볼 수 있습니다.",
+    "freeze": "손끝에서 멈추기",
+    "broadcast": "중계 시점",
     "slides": {
       "replay": [
         "슛 분석",
@@ -155,6 +164,11 @@ const translations = {
         "조준",
         "시작은 구석부터.",
         "골문 위에 조준 원을 놓고 공의 어느 부분을 찰지 고르세요. 점선으로 방향을 확인하고 게이지에 맞춰 힘을 조절하세요."
+      ],
+      "post": [
+        "골대 시점",
+        "손끝에 닿았을까?",
+        "공이 키퍼의 손끝을 지날 때 멈춰 보세요. 시점을 바꾸면 같은 순간을 골대 옆에서 볼 수 있습니다."
       ],
       "knuckle": [
         "무회전",
@@ -242,6 +256,8 @@ const translations = {
     "close": "Cerrar",
     "trailer": "Tráiler de FREEKICK",
     "error": "No se pudo reproducir el video. Puedes ver el tráiler en YouTube.",
+    "freeze": "Pausar al vuelo",
+    "broadcast": "Transmisión",
     "slides": {
       "replay": [
         "Análisis",
@@ -252,6 +268,11 @@ const translations = {
         "Puntería",
         "Elige un rincón.",
         "Coloca el aro en la portería, toca el balón donde quieras pegarle y calcula la potencia. La línea de puntos indica la dirección inicial."
+      ],
+      "post": [
+        "Desde el poste",
+        "¿La tocó?",
+        "Pausa el tiro a la altura del guante. Cambia de cámara para ver ese mismo instante desde el poste."
       ],
       "knuckle": [
         "Sin efecto",
@@ -339,6 +360,8 @@ const translations = {
     "close": "Fechar",
     "trailer": "Trailer de FREEKICK",
     "error": "Não foi possível reproduzir o vídeo. Assista ao trailer no YouTube.",
+    "freeze": "Pausar no salto",
+    "broadcast": "Transmissão",
     "slides": {
       "replay": [
         "Análise",
@@ -349,6 +372,11 @@ const translations = {
         "Mira",
         "Escolha o canto.",
         "Posicione o alvo no gol, escolha onde acertar a bola e ajuste a força na barra. A linha pontilhada mostra a direção inicial."
+      ],
+      "post": [
+        "Da trave",
+        "Pegou na luva?",
+        "Pare a bola na ponta dos dedos do goleiro. Mude de câmera para ver o mesmo instante da trave."
       ],
       "knuckle": [
         "Sem rotação",
@@ -402,6 +430,10 @@ const all = s => [...document.querySelectorAll(s)]
 const media = $('#viewer')
 const movie = $('#trailer')
 const skill = $('#skill')
+const angles = $('#angles')
+const freeze = $('#freeze')
+const angle = $('#angle')
+const angleLabel = $('#angle span')
 const read = $('#read')
 const teaser = $('#teaser')
 const quality = $('#quality')
@@ -419,7 +451,8 @@ const videoIDs = { en:'tk0HOOm7crM', uk:'DEqCOCEKXAU', es:'311jvKme1Go', ko:'plb
 const regions = { en:'en-US', uk:'en-GB', ko:'ko-KR', es:'es-419', pt:'pt-BR' }
 const titles = { en:'FREEKICK: Unreadable Soccer', uk:'FREEKICK: Unreadable Football', ko:'프리킥 축구: 읽히지 않는 한 방', es:'Free Kick: Tiro Libre Fútbol', pt:'Free Kick: Cobrança de Falta' }
 const activeClips = new Map()
-let slide = 0
+const postSlide = slides.indexOf($('#post-cam'))
+let slide = location.hash === '#post-cam' ? postSlide : 0
 let locale
 let copy
 let chapter = 0
@@ -480,7 +513,7 @@ function stopAndUnload(video) {
   video.load()
 }
 function sourceFor(name, small) {
-  return 'media/' + name + (small ? '-720' : '') + '.mp4?v=42'
+  return 'media/' + name + (small ? '-720' : '') + '.mp4?v=' + (name === 'post' ? '43.1' : '42')
 }
 function syncToggle(video) {
   const toggle = activeClips.get(video).toggle
@@ -616,28 +649,54 @@ document.addEventListener('visibilitychange', () => {
   refreshClips()
 })
 
+// The clip contains the same 270 frames twice, first broadcast, then post cam.
+const angleFrames = 270
+const gloveFrame = 210
+function replayFrame() {
+  return Math.min(angleFrames * 2 - 1, Math.floor(skill.currentTime * 60))
+}
+function syncAngles() {
+  if (angles.hidden) return
+  freeze.disabled = angle.disabled = !skill.readyState || !!skill.error
+  const next = replayFrame() < angleFrames ? copy.slides.post[0] : copy.broadcast
+  if (angleLabel.textContent !== next) angleLabel.textContent = next
+}
+function holdFrame(frame) {
+  skill.pause()
+  // Seek to the middle of the frame so switching back never rounds into its neighbour.
+  skill.currentTime = (frame + .5) / 60
+  syncAngles()
+}
+freeze.addEventListener('click', () => holdFrame(gloveFrame + (replayFrame() < angleFrames ? 0 : angleFrames)))
+angle.addEventListener('click', () => holdFrame((replayFrame() + angleFrames) % (angleFrames * 2)))
+for (const event of ['loadedmetadata','timeupdate','seeked','error']) skill.addEventListener(event, syncAngles)
+
 function showSlide(next, requested = true) {
   slide = (next + slides.length) % slides.length
   const tab = slides[slide]
   const name = tab.dataset.slide
   const [label, head, caption] = copy.slides[name]
-  const clip = name === 'dip' || name === 'knuckle'
+  const post = name === 'post'
+  const clip = post || name === 'dip' || name === 'knuckle'
   slides.forEach((button, i) => button.setAttribute('aria-pressed', String(i === slide)))
   if (rail.scrollWidth > rail.clientWidth) {
     const offset = tab.offsetLeft - rail.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2
     rail.scrollTo({left:offset, behavior:motion.matches || !requested ? 'instant' : 'smooth'})
   }
-  $('.count').textContent = String(slide + 1).padStart(2,'0') + ' / 0' + slides.length
+  $('.count').textContent = String(slide + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0')
   $('.scene h3').textContent = head
   $('.scene p').textContent = caption
   const still = $('#still')
   $('.zoom').hidden = clip
   if (skill.hasAttribute('src')) stopAndUnload(skill)
   skill.hidden = !clip
+  angles.hidden = !post
   if (clip) {
     skill.setAttribute('aria-label', label + '. ' + caption)
-    skill.poster = 'media/' + name + '.jpg?v=42'
+    skill.preload = post ? 'metadata' : 'none'
+    skill.poster = 'media/' + name + '.jpg?v=' + (post ? '43.1' : '42')
     skill.src = sourceFor(name, compact())
+    syncAngles()
     if (requested) skill.play().catch(() => {})
   } else {
     const prefix = ['en','uk'].includes(locale) ? '' : locale + '-'
@@ -648,6 +707,9 @@ function showSlide(next, requested = true) {
     still.src = base + '1280.jpg?v=42'
   }
 }
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#post-cam' && slide !== postSlide) showSlide(postSlide, false)
+})
 slides.forEach((tab,i) => {
   tab.addEventListener('click', () => showSlide(i))
   tab.addEventListener('keydown', e => {

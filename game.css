@@ -172,6 +172,14 @@ h1 span,h1 em { display: block }
 .picture button:hover .open-video { color: var(--gold) }
 .picture .open-video { right: .65rem; top: .65rem; width: 42px; height: 42px; bottom: auto; opacity: 0; transition: opacity var(--motion) }
 .picture button:is(:hover,:focus-visible) .open-video { opacity: 1 }
+#post-cam { scroll-margin-top: 1rem }
+#angles { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem }
+#angles button { display: flex; justify-content: center; align-items: center; min-height: 46px; gap: .38rem; padding: .65rem .9rem; border-radius: .35rem; font-size: .95rem; font-weight: 700; transition: background var(--motion), border-color var(--motion) }
+#freeze { color: var(--navy); background: var(--gold) }
+#freeze:hover { background: #ffe28a }
+#angle { border: 1px solid #7889a4 }
+#angle:hover { border-color: var(--gold) }
+#angles button:disabled { opacity: .55; cursor: default }
 .count { color: var(--gold) }
 .scene h3 { margin: .92rem 0 1rem; font-size: clamp(2.4rem,3.45vw,3.75rem); letter-spacing: -.012em }
 .scene p, .finish p:not(.eyebrow) { line-height: 1.55; font-size: clamp(1rem,1.25vw,1.32rem); color: #d2dbea; text-wrap: pretty }
@@ -310,6 +318,9 @@ dialog::backdrop { background: #020714eb }
   .rail { margin-right: calc(-1 * var(--side)); padding-right: var(--side); mask-image: linear-gradient(90deg,#000 calc(100% - 1.3rem),transparent) }
   .rail button { font-size: .88rem }
   .scene h3 { font-size: 2rem }
+  #angles { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem }
+  #angles button { padding-inline: .5rem; font-size: .875rem }
+  #angle svg { flex-shrink: 0; width: 1rem }
   .scene figcaption { min-height: 10.7rem }
   .stats { grid-template-columns: 1fr 1fr; row-gap: 1.8rem }
   .stats div:nth-child(3) { border: 0 }
