@@ -33,12 +33,12 @@ button, a, select { -webkit-tap-highlight-color: transparent; touch-action: mani
 :focus-visible, .locale:focus-within { outline: 3px solid var(--gold); outline-offset: 5px }
 ::selection { color: var(--navy); background: var(--gold) }
 h1,h2,h3,p,figure { margin: 0 }
-h1,h2,h3,.logo,.chapters strong,.stats b { text-transform: uppercase; font: italic 800 1em/.98 var(--display) }
+h1,h2,h3,.logo,.choices strong,.stats b { text-transform: uppercase; font: italic 800 1em/.98 var(--display) }
 h1, h2, h3 { text-wrap: balance }
 h2 { font-size: clamp(3.1rem,5vw,5.65rem); letter-spacing: -.022em }
 em { color: var(--gold) }
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word }
-:lang(ko) :is(h1,h2,h3,.chapters strong) { font-weight: 900; letter-spacing: -.067em; line-height: 1.08 }
+:lang(ko) :is(h1,h2,h3) { font-weight: 900; letter-spacing: -.067em; line-height: 1.08 }
 .wrap { width: min(calc(100% - 2 * var(--side)), 89rem); margin-inline: auto }
 .section { padding-block: var(--pad) }
 .skip { position: fixed; top: 0; left: 12px; z-index: 6; background: var(--gold); color: var(--navy); padding: 12px; transform: translateY(-145%) }
@@ -86,7 +86,7 @@ h1 span,h1 em { display: block }
 .watch .play { color: var(--gold); font-size: 1.1rem }
 .facts { display: flex; flex-wrap: wrap; gap: .125rem .85rem; color: var(--sub); font-size: .84rem; margin-top: .95rem }
 .facts strong { color: var(--white) }
-.scroll { position: absolute; bottom: 1.8rem; left: 0; width: 44px; height: 44px; border: 1px solid #ffffff5c; border-radius: 50%; justify-content: center }
+.scroll { position: absolute; bottom: 1.8rem; left: 0; width: fit-content; min-height: 44px; gap: .56rem; color: var(--gold); font-size: .95rem; font-weight: 720 }
 .scroll svg { transform: rotate(90deg); transition: transform var(--motion) }
 .scroll:hover svg { transform: translateY(3px) rotate(90deg) }
 .preview { position: absolute; width: clamp(15.5rem,20vw,21rem); right: 0; bottom: 2.25rem; aspect-ratio: 16/9; border-radius: .5rem; box-shadow: 0 12px 44px #08122699; background: var(--field); isolation: isolate }
@@ -106,15 +106,44 @@ h1 span,h1 em { display: block }
 .intro { grid-column: 2; grid-row: 1 }
 .section h2 { margin-top: 1.1rem }
 .intro h2 em { display: block }
-.chapters { grid-column: 2; grid-row: 2; margin-top: 1.7rem }
-.chapters button { display: flex; text-align: left; align-items: baseline; gap: 1rem; width: 100%; border-top: 1px solid var(--line); padding-block: .94rem; transition: color var(--motion) }
-.chapters b, .count, .clock { font: italic 800 1.12rem/1 var(--display); letter-spacing: .065em }
-.chapters b { color: #8997ae }
-.chapters strong, .chapters small { display: block }
-.chapters strong { font-size: clamp(1.4rem,1.65vw,1.8rem) }
-.chapters small { margin-top: .35rem; font-size: .93rem; line-height: 1.5; color: var(--sub); text-wrap: pretty }
-.chapters button[aria-pressed=true] { border-top-color: var(--gold) }
-.chapters button:hover strong, .chapters button[aria-pressed=true] :is(b,strong) { color: var(--gold) }
+.duel { grid-column: 2; grid-row: 2; margin-top: 1.55rem; container-type: inline-size }
+#call h3 { font-size: clamp(1.65rem,2.05vw,2.1rem) }
+#call p { margin-top: .4rem; color: var(--sub); line-height: 1.45; text-wrap: pretty }
+.choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin-block: 1.15rem }
+.choices button { padding: .95rem .38rem 1.05rem; border-radius: .48rem; border: 1px solid #647590; background: var(--field); transition: border-color var(--motion) }
+.choices strong { display: block; font-size: clamp(1.15rem,1.55vw,1.55rem) }
+:lang(ko) .choices strong { font-weight: 900; letter-spacing: -.035em; line-height: 1.16 }
+.choices svg { width: 4.7rem; height: auto; margin: 0 auto .64rem; color: var(--gold) }
+.choices use { color: var(--sub) }
+.choices path { stroke-width: 3 }
+.choices circle { fill: currentColor; stroke: none }
+.choices button:active, .choices button[aria-pressed=true] { background: var(--gold); color: var(--navy); border-color: var(--gold) }
+.choices button:is(:active,[aria-pressed=true]) :is(svg,use) { color: inherit }
+@media (hover:hover) {
+  .choices button:hover { border-color: var(--gold) }
+  .choices button[aria-pressed=false]:hover:not(:active) { color: var(--gold) }
+}
+.match-actions, .chapters { display: flex; align-items: center; gap: .42rem }
+.match-actions { justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: .72rem }
+.match-actions .get { padding: .62rem .9rem; min-height: 44px }
+.match-actions .get svg { transform: none }
+.chapters { color: var(--sub); font-size: .88rem; font-weight: 600 }
+.chapters svg { display: none }
+.chapters button, .count, .clock { font: italic 800 1.12rem/1 var(--display); letter-spacing: .065em }
+.chapters button { min-width: 44px; height: 44px; border-radius: .32rem }
+.chapters button[aria-pressed=true] { background: var(--field); color: var(--gold) }
+.chapters button:hover { color: var(--gold) }
+@container (max-width: 24rem) {
+  .chapters { gap: .12rem }
+  .match-actions .get { padding-inline: .65rem; font-size: .87rem }
+}
+@container (max-width: 21.5rem) {
+  .chapters span { display: none }
+  .chapters svg { display: block }
+}
+@container (max-width: 20rem) {
+  .match-actions .get svg { display: none }
+}
 .match-screen, .picture { background: #030712; position: relative; min-width: 0; border-radius: .48rem; aspect-ratio: 16/9 }
 .match-screen { grid-column: 1; grid-row: 1/3; width: 100%; align-self: center; box-shadow: 0 2.3rem 5rem #0003 }
 .match-screen::before { position: absolute; content: ""; width: 30%; height: 1.15rem; top: -.62rem; left: 3.5%; transform: skewX(-28deg); background: var(--gold); z-index: -1 }
@@ -209,9 +238,7 @@ dialog::backdrop { background: #020714eb }
   .hero-inner { min-height: 42rem }
   .match { grid-template-columns: minmax(0,1fr) minmax(16rem,.64fr); gap: 0 2.2rem }
   .intro h2 { font-size: 3.3rem }
-  .chapters { margin-top: 1.4rem }
-  .chapters button { padding-block: .82rem }
-  .chapters small { font-size: .89rem }
+  .duel { margin-top: 1.25rem }
   .scene { grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); gap: 2rem }
   .stats div { flex-direction: column; gap: .38rem }
 }
@@ -228,9 +255,8 @@ dialog::backdrop { background: #020714eb }
   .match { display: block }
   .intro h2 em { display: inline }
   .match-screen { margin-block: 2.45rem 1.6rem }
-  .chapters { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem }
-  .chapters button { display: block; align-self: start; padding-bottom: 0 }
-  .chapters b { display: block; margin-bottom: .46rem }
+  .duel { margin-top: 0 }
+  .choices strong { font-size: 1.4rem }
   .scene { grid-template-columns: 1fr; gap: 1.3rem }
   .scene h3 { margin-block: .52rem }
   .scene p { max-width: 37em }
@@ -245,7 +271,8 @@ dialog::backdrop { background: #020714eb }
   .logo img { width: 36px }
   .logo small { letter-spacing: .11em; margin-top: .25rem }
   nav { gap: 1.06rem }
-  .nav-item, .scroll { display: none }
+  .nav-item { display: none }
+  .scroll { position: static; margin-top: .85rem }
   .get { padding: .64rem .88rem; font-size: .86rem; gap: .45rem; min-height: 42px }
   .locale { gap: .38rem; font-size: .79rem }
   .locale svg { width: 18px }
@@ -254,7 +281,7 @@ dialog::backdrop { background: #020714eb }
   .art img { inset: 0; width: 100%; height: 100%; object-position: 43% 12%; mask-image: none }
   .art::before { background: linear-gradient(0deg,#0b162c 0%,#0b162c77 14%,transparent 30%) }
   .art::after { display: none }
-  .hero-inner { margin-top: -.6rem; padding: 0 0 3rem; min-height: 0; display: block }
+  .hero-inner { margin-top: -.6rem; padding: 0 0 1.5rem; min-height: 0; display: block }
   .preview { display: none }
   .copy { width: 100% }
   .eyebrow { font-size: .7rem; letter-spacing: .12em; gap: .64rem }
@@ -274,14 +301,12 @@ dialog::backdrop { background: #020714eb }
   .match-screen { margin-block: 1.85rem 1.4rem }
   .clock { font-size: .85rem; top: .5rem; left: .58rem }
   .match-screen .toggle { bottom: .7rem; left: .65rem; height: 44px; width: 44px; font-size: .93rem }
-  .chapters { display: flex; flex-direction: column; margin-top: 0; gap: 0 }
-  .chapters button { display: flex; gap: .95rem; padding-block: 1rem }
-  .chapters small { font-size: .93rem }
-  .chapters button:last-child { padding-bottom: 0 }
-  .chapters strong { font-size: 1.42rem }
+  .choices { gap: .65rem }
+  .choices strong { font-size: clamp(1rem,5.25vw,1.4rem) }
+  .choices svg { width: 4.25rem }
   .gallery-head { align-items: end }
   .arrows { gap: .44rem }
-  .arrows button { width: 42px; height: 42px }
+  .arrows button { width: 44px; height: 44px }
   .rail { margin-right: calc(-1 * var(--side)); padding-right: var(--side); mask-image: linear-gradient(90deg,#000 calc(100% - 1.3rem),transparent) }
   .rail button { font-size: .88rem }
   .scene h3 { font-size: 2rem }
@@ -315,7 +340,7 @@ dialog::backdrop { background: #020714eb }
   .actions { gap: .83rem }
   .watch { font-size: .8rem; gap: .4rem }
   .watch .play { font-size: .86rem }
-  .arrows button { width: 40px; height: 40px }
+  .arrows button { width: 44px; height: 44px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

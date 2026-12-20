@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FREEKICK: Unreadable Soccer | Free kick game for Android</title>
-<meta name="description" content="Beat a keeper who learns your shots. Bend free kicks past the wall, take on a daily rival and save your goals as videos. Play FREEKICK free on Android.">
+<meta name="description" content="Pick a corner and test a keeper who remembers your shots. Play the stoppage-time comeback, take on a daily rival and save your goals as videos. Free on Android.">
 <meta name="theme-color" content="#080f20">
 <link rel="canonical" href="https://ox8884.github.io/">
 <link rel="icon" href="img/icon-96.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ox8884.github.io/">
 <meta property="og:title" content="FREEKICK: Unreadable Soccer">
-<meta property="og:description" content="One goal. One save. One kick left. Watch the 22-second gameplay trailer and play free on Android.">
+<meta property="og:description" content="90+3′. The score is 1–1. Pick a corner, see if the keeper reads you and play FREEKICK free on Android.">
 <meta property="og:image" content="https://ox8884.github.io/media/cover-en.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/barlow-extra-italic.woff2">
 <link rel="preload" as="image" href="img/keyart-1600.jpg" imagesrcset="img/keyart-960.jpg 960w, img/keyart-1600.jpg 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="game.css?v=42.2">
+<link rel="stylesheet" href="game.css?v=43.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org", "@type": "VideoGame", "name": "FREEKICK: Unreadable Soccer",
-  "gamePlatform": "Android", "operatingSystem": "Android", "genre": "Sports",
+  "gamePlatform": "Android", "operatingSystem": "Android", "genre": "Sports", "softwareVersion": "0.43.0",
   "url": "https://ox8884.github.io/", "image": "https://ox8884.github.io/img/keyart-1600.jpg",
   "author": {"@type": "Person", "name": "Jayheo"},
   "installUrl": "https://play.google.com/store/apps/details?id=com.jayheo.freekick",
@@ -39,7 +39,7 @@
   }
 }
 </script>
-<script src="game.js?v=42.1" defer></script>
+<script src="game.js?v=43.0" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -48,12 +48,16 @@
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="goal" viewBox="0 0 80 48">
+    <path d="M6 29V4h68v25M2 29h76"/>
+    <path opacity=".35" stroke-width="1" d="M6 12h68M6 20h68M17 4v25M28 4v25M40 4v25M52 4v25M63 4v25"/>
+  </symbol>
 </svg>
 <a href="#match" class="skip" data-t="skip">Skip to gameplay</a>
 <header class="mast">
   <nav class="wrap" aria-label="FREEKICK">
     <a class="logo" href="#top" aria-label="FREEKICK: Unreadable"><img src="img/icon-96.png" width="46" height="46" alt=""><span>FREEKICK<small>UNREADABLE</small></span></a>
-    <a class="nav-item" href="#match" data-t="navPlay">Gameplay</a>
+    <a class="nav-item" href="#match" data-t="navPlay">Pick a corner</a>
     <a class="nav-item" href="#gallery" data-t="navGame">Inside the game</a>
     <label class="locale">
       <svg aria-hidden="true"><use href="#globe"/></svg>
@@ -66,7 +70,7 @@
         <option value="pt" lang="pt-BR">Português (BR)</option>
       </select>
     </label>
-    <a class="get" data-store="topbar" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtopbar%26utm_campaign%3Dfreekick042"><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="get" data-store="topbar" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtopbar%26utm_campaign%3Dfreekick043"><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
   </nav>
 </header>
 
@@ -78,22 +82,22 @@
     <div class="hero-inner wrap">
       <div class="copy">
         <h1 id="headline"><span data-t="line1">Beat the</span> <em data-t="line2">keeper.</em></h1>
-        <p class="lead" data-t="lead">The keeper remembers how you scored. With one kick left, can you fool him twice?</p>
+        <p class="lead" data-t="lead">90+3′. It’s 1–1. The keeper remembers your last goal. Do you go for the same corner again?</p>
         <div class="actions">
-          <a class="badge" data-store="hero" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dhero%26utm_campaign%3Dfreekick042"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" data-alt="install"></a>
+          <a class="badge" data-store="hero" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dhero%26utm_campaign%3Dfreekick043"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" data-alt="install"></a>
           <a href="https://www.youtube.com/watch?v=tk0HOOm7crM" class="watch" data-watch><i class="play" aria-hidden="true"></i><span data-t="watch">Watch trailer</span><small>0:22</small></a>
         </div>
         <p class="facts"><strong data-t="sport">3D free kick soccer</strong> <span data-t="offline">Free on Android · Play offline</span></p>
       </div>
       <div class="preview">
         <a href="https://www.youtube.com/watch?v=tk0HOOm7crM" data-watch data-label="watch" aria-label="Watch trailer" class="preview-link">
-          <video id="teaser" width="800" height="450" muted playsinline loop preload="none" poster="media/teaser.jpg" aria-hidden="true"></video>
+          <video id="teaser" width="800" height="450" muted playsinline loop preload="none" poster="media/teaser.jpg?v=43" aria-hidden="true"></video>
           <span class="preview-label"><i></i><span data-t="live">In-game footage</span></span>
           <span class="open-video"><svg aria-hidden="true"><use href="#expand"/></svg></span>
         </a>
         <button type="button" data-toggle="teaser" class="toggle" data-label="play" aria-label="Play clip"><i class="play"></i></button>
       </div>
-      <a href="#match" class="scroll" aria-label="Gameplay" data-label="navPlay"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#match" class="scroll"><span data-t="navPlay">Pick a corner</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
   <section id="match" class="wrap section match" aria-labelledby="match-title">
@@ -102,15 +106,36 @@
       <h2 id="match-title"><span data-t="three">Three kicks.</span> <em data-t="keeper">One keeper.</em></h2>
     </div>
     <div class="match-screen">
-      <video id="read" width="1920" height="1080" playsinline muted preload="none" poster="media/read.jpg?v=42" data-label="readAlt" aria-label="A knuckleball goal, a save, then a curling goal into the other corner."></video>
+      <video id="read" width="1920" height="1080" playsinline muted preload="none" poster="media/read.jpg?v=42" data-label="readAlt" aria-label="Free kicks against the same keeper in Stage 2-2." aria-describedby="call"></video>
       <button type="button" class="toggle" data-toggle="read" aria-label="Play clip" data-label="play"><i class="play"></i></button>
       <span class="clock" aria-hidden="true">01 / 03</span>
       <div class="seek" aria-hidden="true"><i></i></div>
     </div>
-    <div class="chapters" role="group" aria-labelledby="match-title">
-      <button type="button" aria-pressed="true" data-shot="0"><b>01</b><span><strong data-t="shot1">Top corner</strong><small data-t="why1">Strike through the centre. The ball wobbles past the keeper.</small></span></button>
-      <button type="button" aria-pressed="false" data-shot="1"><b>02</b><span><strong data-t="shot2">Read and saved</strong><small data-t="why2">Same spot, same knuckleball. This time he gets there.</small></span></button>
-      <button type="button" aria-pressed="false" data-shot="2"><b>03</b><span><strong data-t="shot3">Switch corners</strong><small data-t="why3">Change the contact point. Curl it left for the winner.</small></span></button>
+    <div class="duel">
+      <div id="call" role="status" aria-atomic="true">
+        <h3>Where next?</h3>
+        <p>You scored top right. He remembers.</p>
+      </div>
+      <div class="choices" role="group" aria-labelledby="call">
+        <button type="button" data-choice="2" aria-controls="read" aria-pressed="false">
+          <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44Q49 18 15 11"/><circle cx="15" cy="11" r="4"/></svg>
+          <strong data-t="switchSides">Switch sides</strong>
+        </button>
+        <button type="button" data-choice="1" aria-controls="read" aria-pressed="false">
+          <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44L65 11"/><circle cx="65" cy="11" r="4"/></svg>
+          <strong data-t="sameShot">Same shot</strong>
+        </button>
+      </div>
+      <div class="match-actions">
+        <div class="chapters" role="group" data-label="replayKick" aria-label="Replay">
+          <span data-t="replayKick">Replay</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          <button type="button" aria-controls="read" aria-pressed="true" data-shot="0">01</button>
+          <button type="button" aria-controls="read" aria-pressed="false" data-shot="1">02</button>
+          <button type="button" aria-controls="read" aria-pressed="false" data-shot="2">03</button>
+        </div>
+        <a class="get" data-store="match-result" title="Google Play" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dmatch-result%26utm_campaign%3Dfreekick043" hidden><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
     </div>
   </section>
   <section class="gallery section" id="gallery" aria-labelledby="game-title">
@@ -162,7 +187,7 @@
       <p class="eyebrow">Mirage FC</p>
       <h2 id="last" data-t="yours">Your turn.</h2>
       <p data-t="last">Start a comeback from 1–0 down. Three kicks against today's rival.</p>
-      <a class="badge" data-store="footer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dfooter%26utm_campaign%3Dfreekick042"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" loading="lazy" data-alt="install"></a>
+      <a id="install" class="badge" data-store="footer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dfooter%26utm_campaign%3Dfreekick043"><img src="img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" loading="lazy" data-alt="install"></a>
     </div>
   </section>
 </main>
@@ -193,7 +218,7 @@
     <select id="quality" aria-label="Video quality" data-label="quality">
       <option value="auto" data-t="auto">Auto</option><option value="1080">1080p60</option><option value="720">720p60</option><option value="540">540p60</option>
     </select>
-    <a class="get" data-store="trailer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtrailer%26utm_campaign%3Dfreekick042"><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="get" data-store="trailer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtrailer%26utm_campaign%3Dfreekick043"><span data-t="free">Play free</span><svg aria-hidden="true"><use href="#go"/></svg></a>
   </div>
 </dialog>
 </body>

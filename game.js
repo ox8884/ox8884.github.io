@@ -3,25 +3,30 @@
 const translations = {
   "en": {
     "skip": "Skip to gameplay",
-    "navPlay": "Gameplay",
+    "navPlay": "Pick a corner",
     "navGame": "Inside the game",
     "free": "Play free",
     "sport": "3D free kick soccer",
     "line1": "Beat the",
     "line2": "keeper.",
-    "lead": "The keeper remembers how you scored. With one kick left, can you fool him twice?",
+    "lead": "90+3′. It’s 1–1. The keeper remembers your last goal. Do you go for the same corner again?",
     "watch": "Watch trailer",
     "offline": "Free on Android · Play offline",
     "live": "In-game footage",
     "s2": "Stage 2-2",
     "three": "Three kicks.",
     "keeper": "One keeper.",
-    "shot1": "Top corner",
-    "why1": "Strike through the center. The ball wobbles past the keeper.",
-    "shot2": "Read and saved",
-    "why2": "Same spot, same knuckleball. This time he gets there.",
-    "shot3": "Switch corners",
-    "why3": "Change the contact point. Curl it left for the winner.",
+    "sameShot": "Same shot",
+    "switchSides": "Switch sides",
+    "replayKick": "Replay",
+    "kicks": [
+      ["Where next?", "You scored top right. He remembers."],
+      ["Right again…", "Another knuckleball to the corner."],
+      ["Curling left…", "You bend it over the wall."]
+    ],
+    "save": ["Saved!", "He read it and tipped it wide."],
+    "goal": ["Goal!", "You curled it into the top left."],
+    "clipError": ["Clip unavailable", "Pick a shot to try again."],
     "style": "Find your",
     "shot": "shot.",
     "stages": "Story stages",
@@ -40,7 +45,7 @@ const translations = {
     "language": "Language",
     "pause": "Pause clip",
     "close": "Close",
-    "readAlt": "A knuckleball goal, a save, then a curling goal into the other corner.",
+    "readAlt": "Free kicks against the same keeper in Stage 2-2.",
     "trailer": "FREEKICK gameplay trailer",
     "error": "Video unavailable. Watch the trailer on YouTube.",
     "slides": {
@@ -95,14 +100,14 @@ const translations = {
   },
   "ko": {
     "skip": "플레이 장면으로 건너뛰기",
-    "navPlay": "플레이 방법",
+    "navPlay": "슈팅 방향 고르기",
     "navGame": "게임 둘러보기",
     "free": "무료로 플레이",
     "language": "언어 선택",
     "sport": "3D 프리킥 축구",
     "line1": "키퍼를",
     "line2": "속여라.",
-    "lead": "첫 골을 넣은 방법을 키퍼가 기억합니다. 한 번 남은 프리킥, 이번엔 어디를 노릴 건가요?",
+    "lead": "90+3분, 1–1. 키퍼는 방금 내준 골을 기억합니다. 같은 구석을 한 번 더 노릴 건가요?",
     "watch": "예고편 보기",
     "install": "Google Play에서 다운로드",
     "offline": "안드로이드 무료 게임 · 오프라인 플레이 가능",
@@ -112,13 +117,18 @@ const translations = {
     "s2": "스테이지 2-2",
     "three": "세 번의 킥.",
     "keeper": "한 명의 키퍼.",
-    "readAlt": "무회전 골, 같은 슛을 막은 키퍼, 반대쪽으로 감아 넣는 결승 골",
-    "shot1": "구석에 꽂힌 무회전",
-    "why1": "공 한가운데를 강하게 찼습니다. 흔들리던 공이 키퍼를 지나 골망으로 날아갑니다.",
-    "shot2": "이번엔 읽혔다",
-    "why2": "같은 위치에서 다시 무회전. 이번엔 키퍼가 손을 뻗어 쳐냅니다.",
-    "shot3": "반대로 감아차기",
-    "why3": "타점을 바꿔 왼쪽으로 휘어 넣습니다. 키퍼의 손끝을 스쳐 들어가는 결승 골!",
+    "readAlt": "스테이지 2-2에서 같은 키퍼를 상대로 차는 프리킥",
+    "sameShot": "같은 슛 한 번 더",
+    "switchSides": "반대로 감아차기",
+    "replayKick": "다시 보기",
+    "kicks": [
+      ["이번엔 어디로?", "첫 골은 오른쪽 위. 키퍼도 봤죠."],
+      ["다시 오른쪽으로…", "같은 곳을 무회전으로 노립니다."],
+      ["왼쪽으로 감아서…", "수비벽을 넘어 반대쪽으로 휩니다."]
+    ],
+    "save": ["막혔다!", "같은 슛을 읽고 손끝으로 쳐냈어요."],
+    "goal": ["골!", "왼쪽 위로 감아 넣었어요."],
+    "clipError": ["재생할 수 없어요", "슛을 선택해 다시 시도하세요."],
     "style": "나만의 슛을",
     "shot": "찾아보세요.",
     "prev": "이전 장면",
@@ -187,14 +197,14 @@ const translations = {
   },
   "es": {
     "skip": "Ir al juego",
-    "navPlay": "Cómo jugar",
+    "navPlay": "Elige el ángulo",
     "navGame": "Por dentro",
     "free": "Juega gratis",
     "language": "Idioma",
     "sport": "Tiros libres en 3D",
     "line1": "Vence al",
     "line2": "portero.",
-    "lead": "El portero recuerda cómo le marcaste. Queda un tiro libre. ¿Podrás engañarlo otra vez?",
+    "lead": "Minuto 90+3. Van 1-1. El portero recuerda tu gol. ¿Vuelves a tirar al mismo ángulo?",
     "watch": "Ver tráiler",
     "install": "Descargar en Google Play",
     "offline": "Gratis en Android · Juega sin conexión",
@@ -204,13 +214,18 @@ const translations = {
     "s2": "Etapa 2-2",
     "three": "Tres tiros.",
     "keeper": "Un portero.",
-    "readAlt": "Un gol sin efecto, una atajada y un gol con curva al otro ángulo.",
-    "shot1": "Al ángulo",
-    "why1": "Un golpe seco en el centro. La pelota cambia de rumbo y entra.",
-    "shot2": "Ya te leyó",
-    "why2": "Desde el mismo punto, otra vez sin efecto. Ahora llega a tiempo.",
-    "shot3": "Al otro lado",
-    "why3": "Cambia el punto de contacto. Un tiro con efecto a la izquierda decide el partido.",
+    "readAlt": "Tiros libres contra el mismo portero en la etapa 2-2.",
+    "sameShot": "Repetir tiro",
+    "switchSides": "Cambiar de lado",
+    "replayKick": "Repetición",
+    "kicks": [
+      ["¿Dónde tiras?", "Marcaste arriba a la derecha."],
+      ["Otra vez a la derecha…", "Repites el tiro sin efecto."],
+      ["A la izquierda…", "El balón pasa sobre la barrera."]
+    ],
+    "save": ["¡Atajada!", "El portero se anticipó y la desvió."],
+    "goal": ["¡Gol!", "Entró por el ángulo izquierdo."],
+    "clipError": ["Video no disponible", "Elige un tiro para volver a intentarlo."],
     "style": "Encuentra",
     "shot": "tu tiro.",
     "prev": "Escena anterior",
@@ -279,14 +294,14 @@ const translations = {
   },
   "pt": {
     "skip": "Ir para a partida",
-    "navPlay": "Como jogar",
+    "navPlay": "Escolha o canto",
     "navGame": "Por dentro do jogo",
     "free": "Jogue grátis",
     "language": "Idioma",
     "sport": "Cobranças de falta em 3D",
     "line1": "Engane o",
     "line2": "goleiro.",
-    "lead": "O goleiro lembra como você fez o gol. Falta uma cobrança. Será que ele cai na mesma duas vezes?",
+    "lead": "90+3. Tudo igual, 1 a 1. O goleiro lembra do seu gol. Vai bater no mesmo canto de novo?",
     "watch": "Ver trailer",
     "install": "Baixar no Google Play",
     "offline": "Grátis no Android · Jogue offline",
@@ -296,13 +311,18 @@ const translations = {
     "s2": "Fase 2-2",
     "three": "Três chutes.",
     "keeper": "Um goleiro.",
-    "readAlt": "Um gol sem rotação, uma defesa e um gol com curva no outro ângulo.",
-    "shot1": "Na gaveta",
-    "why1": "Pancada no meio da bola. Ela muda de direção e passa pelo goleiro.",
-    "shot2": "Ele já sabe",
-    "why2": "Mesmo lugar, outra bola sem rotação. Desta vez ele chega a tempo.",
-    "shot3": "Troque o canto",
-    "why3": "Mude o ponto de contato. A curva para a esquerda decide o jogo.",
+    "readAlt": "Cobranças de falta contra o mesmo goleiro na fase 2-2.",
+    "sameShot": "Repetir chute",
+    "switchSides": "Trocar de canto",
+    "replayKick": "Rever",
+    "kicks": [
+      ["Onde você chuta?", "A primeira entrou no alto, à direita."],
+      ["Direita de novo…", "Mais uma bola sem rotação."],
+      ["Com curva à esquerda…", "A bola passa por cima da barreira."]
+    ],
+    "save": ["Defendeu!", "Ele leu o chute e desviou a bola."],
+    "goal": ["Gol!", "A bola entrou no ângulo esquerdo."],
+    "clipError": ["Vídeo indisponível", "Escolha um chute para tentar de novo."],
     "style": "Encontre",
     "shot": "seu chute.",
     "prev": "Cena anterior",
@@ -373,7 +393,6 @@ const translations = {
 translations.uk = {
   ...translations.en,
   sport:'3D free kick football',
-  why1:'Strike through the centre. The ball wobbles past the keeper.',
   slides: { ...translations.en.slides, knuckle:['Knuckleball','Hit it clean.','Strike hard through the centre. With very little spin the ball can wobble on its way to goal.'] }
 }
 
@@ -390,6 +409,7 @@ const language = $('#language')
 const rail = $('.rail')
 const slides = all('[data-slide]')
 const chapters = all('[data-shot]')
+const choices = all('[data-choice]')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const phone = matchMedia('(max-width: 700px)')
 const connection = navigator.connection
@@ -404,7 +424,7 @@ let locale
 let copy
 let chapter = 0
 let progressFrame
-let selectedTime = null
+let kickFinished = false
 
 function chooseLocale() {
   const url = new URL(location.href)
@@ -426,16 +446,23 @@ function showLocale(code) {
   all('[data-label]').forEach(el => el.setAttribute('aria-label', copy[el.dataset.label]))
   all('[data-watch], .youtube').forEach(link => { link.href = 'https://www.youtube.com/watch?v=' + videoIDs[code] })
   const landing = new URLSearchParams(location.search)
-  const source = landing.get('utm_source') === 'youtube' && landing.get('utm_campaign') === 'freekick042' ? 'youtube' : 'ox8884site'
+  const referrer = landing.get('utm_source')
+  const incoming = landing.get('utm_campaign')
+  const previous = referrer === 'youtube' && incoming === 'freekick042'
+  const current = incoming === 'freekick043' && ['youtube', 'reddit'].includes(referrer)
+  const source = previous || current ? referrer : 'ox8884site'
+  const campaign = previous ? 'freekick042' : 'freekick043'
   all('[data-store]').forEach(link => {
     const url = new URL(link.href)
-    const tag = new URLSearchParams({ utm_source: source, utm_medium: link.dataset.store, utm_campaign: 'freekick042', utm_content: code })
+    const tag = new URLSearchParams({ utm_source: source, utm_medium: link.dataset.store, utm_campaign: campaign, utm_content: code })
     url.searchParams.set('referrer', tag.toString())
     url.searchParams.set('hl', regions[code])
     link.href = url.href
   })
   slides.forEach(tab => { tab.lastChild.textContent = copy.slides[tab.dataset.slide][0] })
   showSlide(slide, false)
+  chapters.forEach(btn => btn.setAttribute('aria-label', copy.replayKick + ' ' + btn.textContent))
+  showKick()
   for (const clip of activeClips.keys()) syncToggle(clip)
 }
 language.addEventListener('change', () => {
@@ -461,18 +488,35 @@ function syncToggle(video) {
   toggle.classList.toggle('running', playing)
   toggle.setAttribute('aria-label', playing ? copy.pause : copy.play)
 }
-function setChapter(n) {
-  if (chapter === n) return
-  chapter = n
-  chapters.forEach((el, i) => el.setAttribute('aria-pressed', String(i === n)))
-  $('.clock').textContent = '0' + (n + 1) + ' / 03'
-}
+// Both read cuts are 60 fps. Hold each kick on its own decisive frame.
 const kickLength = 131 / 60
+const holdFrames = [119, 248, 368]
 const bar = $('.seek i')
+function showKick() {
+  const result = kickFinished && chapter !== 0 && !read.error
+  let [title, detail] = read.error ? copy.clipError : copy.kicks[chapter]
+  if (result) [title, detail] = chapter === 1 ? copy.save : copy.goal
+  $('#call h3').textContent = title
+  $('#call p').textContent = detail
+  $('.match-actions .get').hidden = !result
+  chapters.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === chapter)))
+  choices.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.choice) === chapter)))
+  $('.clock').textContent = '0' + (chapter + 1) + ' / 03'
+}
 function paintProgress() {
-  const t = read.currentTime
-  setChapter(Math.min(2, Math.floor(t / kickLength)))
-  bar.style.transform = 'scaleX(' + Math.min(t / (3 * kickLength), 1) + ')'
+  if (!kickFinished && !read.seeking && read.readyState >= 2) {
+    const start = chapter * kickLength
+    const end = holdFrames[chapter] / 60
+    const progress = (read.currentTime - start) / (end - start)
+    bar.style.transform = 'scaleX(' + Math.min(Math.max(progress, 0), 1) + ')'
+    if (progress >= 1) {
+      kickFinished = true
+      activeClips.get(read).manual = false
+      read.pause()
+      if (read.currentTime >= end + 1 / 60) read.currentTime = end
+      showKick()
+    }
+  }
   if (!read.paused) progressFrame = requestAnimationFrame(paintProgress)
 }
 read.addEventListener('playing', () => {
@@ -485,12 +529,8 @@ read.addEventListener('pause', () => {
 })
 function playClip(video) {
   const state = activeClips.get(video)
-  if (!video.hasAttribute('src')) {
-    video.src = video === teaser ? 'media/teaser.mp4' : sourceFor('read', compact())
-  }
-  if (video === read && selectedTime !== null && read.readyState >= 1) {
-    read.currentTime = selectedTime
-    selectedTime = null
+  if (!video.hasAttribute('src') || video.error) {
+    video.src = video === teaser ? 'media/teaser.mp4?v=43' : sourceFor('read', compact())
   }
   if (video.ended) video.currentTime = 0
   state.blocked = false
@@ -500,10 +540,9 @@ function playClip(video) {
   })
 }
 read.addEventListener('loadedmetadata', () => {
-  if (selectedTime === null) return
-  read.currentTime = selectedTime
-  selectedTime = null
+  if (chapter) read.currentTime = chapter * kickLength
 })
+read.addEventListener('error', showKick)
 function refreshClips() {
   const mayPlay = !media.open && !document.hidden && skill.paused
   const heroVisible = !phone.matches && activeClips.get(teaser).visible
@@ -531,6 +570,7 @@ const observer = new IntersectionObserver(entries => {
   refreshClips()
 }, {threshold:[0,.4,.75]})
 function pauseOther(video) {
+  skill.pause()
   for (const [other, state] of activeClips) {
     if (other === video) continue
     other.pause()
@@ -538,6 +578,7 @@ function pauseOther(video) {
   }
 }
 function flip(video) {
+  if (video === read && (kickFinished || read.error)) return playKick(chapter)
   const s = activeClips.get(video)
   s.manual = video.paused
   if (s.manual) {
@@ -554,19 +595,20 @@ for (const video of [teaser, read]) {
   observer.observe(video)
 }
 read.addEventListener('click', () => flip(read))
-read.addEventListener('ended', () => { activeClips.get(read).manual = false })
-chapters.forEach((btn, index) => {
-  btn.addEventListener('click', () => {
-    const state = activeClips.get(read)
-    state.manual = true
-    pauseOther(read)
-    selectedTime = index * kickLength
-    setChapter(index)
-    playClip(read)
-    const box = read.getBoundingClientRect()
-    if (box.top < 0 || box.bottom > innerHeight) read.scrollIntoView({ block:'center' })
-  })
-})
+function playKick(index) {
+  chapter = index
+  kickFinished = false
+  activeClips.get(read).manual = true
+  pauseOther(read)
+  bar.style.transform = 'scaleX(0)'
+  if (read.readyState >= 1) read.currentTime = chapter * kickLength
+  playClip(read)
+  showKick()
+  const box = read.getBoundingClientRect()
+  if (box.top < 0 || box.bottom > innerHeight) read.scrollIntoView({ block:'center', behavior:'instant' })
+}
+chapters.forEach((btn, i) => btn.addEventListener('click', () => playKick(i)))
+choices.forEach(btn => btn.addEventListener('click', () => playKick(Number(btn.dataset.choice))))
 for (const query of [motion,phone]) query.addEventListener('change',refreshClips)
 connection?.addEventListener?.('change',refreshClips)
 document.addEventListener('visibilitychange', () => {
