@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko-KR" data-locale="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>프리킥 축구: 읽히지 않는 한 방 | 안드로이드 프리킥 게임</title>
+<meta name="description" content="내 슛을 기억하는 키퍼를 상대로 브라우저에서 바로 프리킥을 차 보세요. 휘게 끌면 공이 벽을 돌아갑니다. 전체 게임은 안드로이드에서 무료이고 오프라인으로도 할 수 있습니다.">
+<meta name="theme-color" content="#080f20">
+<link rel="canonical" href="https://ox8884.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://ox8884.github.io/">
+<link rel="alternate" hreflang="ko" href="https://ox8884.github.io/ko/">
+<link rel="alternate" hreflang="es" href="https://ox8884.github.io/es/">
+<link rel="alternate" hreflang="pt" href="https://ox8884.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ox8884.github.io/">
+<link rel="icon" href="../img/icon-96.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FREEKICK">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://ox8884.github.io/ko/">
+<meta property="og:title" content="프리킥 축구: 읽히지 않는 한 방">
+<meta property="og:description" content="어디로 차는지 기억하는 키퍼와 다섯 번의 승부. 설치 없이 바로 차 볼 수 있어요.">
+<meta property="og:image" content="https://ox8884.github.io/media/cover-ko.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="구석으로 휘는 프리킥을 향해 몸을 날리는 골키퍼">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/barlow-latin.woff2">
+<link rel="preload" as="image" type="image/avif" href="../img/keyart-1600.avif" imagesrcset="../img/keyart-960.avif 960w, ../img/keyart-1600.avif 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../game.css?v=44">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "VideoGame",
+  "MobileApplication"
+ ],
+ "name": "프리킥 축구: 읽히지 않는 한 방",
+ "alternateName": "FREEKICK: Unreadable",
+ "gamePlatform": "Android",
+ "operatingSystem": "Android",
+ "genre": "Sports",
+ "applicationCategory": "GameApplication",
+ "url": "https://ox8884.github.io/ko/",
+ "image": "https://ox8884.github.io/img/keyart-1600.jpg",
+ "author": {
+  "@type": "Person",
+  "name": "Jayheo"
+ },
+ "installUrl": "https://play.google.com/store/apps/details?id=com.jayheo.freekick",
+ "inLanguage": [
+  "en",
+  "ko",
+  "es",
+  "pt-BR"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "trailer": {
+  "@type": "VideoObject",
+  "name": "프리킥 축구: 읽히지 않는 한 방",
+  "description": "90+3분, 1–1. 키퍼는 방금 내준 골을 기억합니다. 같은 구석을 한 번 더 노릴 건가요?",
+  "thumbnailUrl": "https://ox8884.github.io/media/cover-ko.jpg",
+  "duration": "PT22S",
+  "contentUrl": "https://ox8884.github.io/media/trailer-ko.mp4",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/plbvDxHwQg4",
+  "uploadDate": "2026-12-19"
+ },
+ "description": "내 슛을 기억하는 키퍼를 상대로 브라우저에서 바로 프리킥을 차 보세요. 휘게 끌면 공이 벽을 돌아갑니다. 전체 게임은 안드로이드에서 무료이고 오프라인으로도 할 수 있습니다."
+}
+</script>
+<script src="../kick.js?v=44" defer></script>
+<script src="../game.js?v=44" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="goal" viewBox="0 0 80 48">
+    <path d="M6 29V4h68v25M2 29h76"/>
+    <path opacity=".35" stroke-width="1" d="M6 12h68M6 20h68M17 4v25M28 4v25M40 4v25M52 4v25M63 4v25"/>
+  </symbol>
+</svg>
+<a href="#match" class="skip" data-t="skip">플레이 장면으로 건너뛰기</a>
+<header class="mast">
+  <nav class="wrap" aria-label="FREEKICK">
+    <a class="logo" href="#top" aria-label="FREEKICK: Unreadable"><img src="../img/icon-96.webp" width="46" height="46" alt=""><span>FREEKICK<small>UNREADABLE</small></span></a>
+    <a class="nav-item" href="#match" data-t="navPlay">직접 차 보기</a>
+    <a class="nav-item" href="#gallery" data-t="navGame">게임 둘러보기</a>
+    <label class="locale">
+      <svg aria-hidden="true"><use href="#globe"/></svg>
+      <span id="lang-tag" aria-hidden="true">EN</span><span class="down"></span>
+      <select aria-label="언어 선택" id="language" data-label="language">
+        <option value="en" lang="en">English (US)</option>
+        <option value="uk" lang="en-GB">English (UK)</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt" lang="pt-BR">Português (BR)</option>
+      </select>
+    </label>
+    <a class="get" data-store="topbar" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtopbar%26utm_campaign%3Dfreekick044"><span data-t="free">무료로 플레이</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="art">
+      <picture>
+        <source type="image/avif" srcset="../img/keyart-960.avif 960w, ../img/keyart-1600.avif 1600w" sizes="100vw">
+        <img src="../img/keyart-1600.jpg" srcset="../img/keyart-960.jpg 960w, ../img/keyart-1600.jpg 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="">
+      </picture>
+    </div>
+    <div class="hero-inner wrap">
+      <div class="copy">
+        <h1 id="headline"><span data-t="line1">키퍼를</span> <em data-t="line2">속여라.</em></h1>
+        <p class="lead" data-t="lead">90+3분, 1–1. 키퍼는 방금 내준 골을 기억합니다. 같은 구석을 한 번 더 노릴 건가요?</p>
+        <div class="actions">
+          <a class="badge" data-store="hero" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dhero%26utm_campaign%3Dfreekick044"><img src="../img/google-play-badge.png" width="564" height="168" alt="Google Play에서 다운로드" data-alt="install"></a>
+          <a href="https://www.youtube.com/watch?v=plbvDxHwQg4" class="watch" data-watch><i class="play" aria-hidden="true"></i><span data-t="watch">예고편 보기</span><small>0:22</small></a>
+        </div>
+        <p class="facts"><strong data-t="sport">3D 프리킥 축구</strong> <span data-t="offline">안드로이드 무료 게임 · 오프라인 플레이 가능</span></p>
+      </div>
+      <div class="preview">
+        <a href="https://www.youtube.com/watch?v=plbvDxHwQg4" data-watch data-label="watch" aria-label="예고편 보기" class="preview-link">
+          <video id="teaser" width="800" height="450" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="preview-label"><i></i><span data-t="live">실제 플레이</span></span>
+          <span class="open-video"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </a>
+        <button type="button" data-toggle="teaser" class="toggle" data-label="play" aria-label="장면 재생"><i class="play"></i></button>
+      </div>
+      <a href="#match" class="scroll"><span data-t="navPlay">직접 차 보기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="match" class="wrap section match" aria-labelledby="match-title">
+    <div class="intro">
+      <div class="challenges" role="group" data-label="navPlay" aria-label="직접 차 보기">
+        <button type="button" data-challenge="kick" aria-controls="pitch" aria-pressed="true" data-t="kick.tab">직접 차기</button>
+        <button type="button" data-challenge="90" aria-controls="read" aria-pressed="false">90+3′</button>
+        <button type="button" data-challenge="2-2" aria-controls="read" aria-pressed="false" data-t="s2">스테이지 2-2</button>
+      </div>
+      <h2 id="match-title"><span>다섯 번의 킥.</span> <em>키퍼는 기억한다.</em></h2>
+    </div>
+    <div class="match-screen live">
+      <div class="pitch" data-kick>
+        <canvas id="pitch" aria-hidden="true"></canvas>
+        <button type="button" id="grip" data-label="kick.grip" aria-label="공에서 골대 쪽으로 끌었다가 놓으면 찹니다. 키보드는 방향키로 겨누고 A와 D로 휘게 한 뒤 Enter로 찹니다."></button>
+        <div class="tally" aria-hidden="true"></div>
+      </div>
+      <video data-clip hidden id="read" width="1920" height="1080" playsinline muted preload="none" aria-label="In stoppage time, choose a corner after the equalizer." aria-describedby="call"></video>
+      <button data-clip hidden type="button" class="toggle" data-toggle="read" aria-label="장면 재생" data-label="play"><i class="play"></i></button>
+      <span data-clip hidden class="clock" aria-hidden="true">90+2′  0–1</span>
+      <div data-clip hidden class="seek" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="duel">
+      <div id="call" role="status" aria-atomic="true">
+        <h3>공을 끌어 보세요.</h3>
+        <p>골대를 향해 끌다가 놓으면 차요. 휘게 끌면 공이 벽을 돌아갑니다.</p>
+      </div>
+      <div data-clip hidden class="choices" role="group" aria-labelledby="call">
+        <button type="button" data-choice="1" aria-controls="read" aria-pressed="false">
+          <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44Q49 18 15 11"/><circle cx="15" cy="11" r="4"/></svg>
+          <strong>Left again</strong>
+        </button>
+        <button type="button" data-choice="2" aria-controls="read" aria-pressed="false">
+          <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#goal"/><path d="M40 44L65 11"/><circle cx="65" cy="11" r="4"/></svg>
+          <strong>Go right</strong>
+        </button>
+      </div>
+      <div class="kick-actions" hidden>
+        <a class="get" data-store="kick-result" title="Google Play" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dkick-result%26utm_campaign%3Dfreekick044"><span data-t="free">무료로 플레이</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+        <button type="button" id="again" data-t="kick.retry">다시 차기</button>
+        <button type="button" id="dare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>친구에게 도전장</span></button>
+      </div>
+      <div data-clip hidden class="match-actions">
+        <div class="chapters" role="group" data-label="replayKick" aria-label="다시 보기">
+          <span data-t="replayKick">다시 보기</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          <button type="button" aria-controls="read" aria-pressed="true" data-shot="0">01</button>
+          <button type="button" aria-controls="read" aria-pressed="false" data-shot="1">02</button>
+          <button type="button" aria-controls="read" aria-pressed="false" data-shot="2">03</button>
+        </div>
+        <a class="get" data-store="match-result" title="Google Play" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dmatch-result%26utm_campaign%3Dfreekick044" hidden><span data-t="free">무료로 플레이</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="gallery section" id="gallery" aria-labelledby="game-title">
+    <div class="wrap">
+      <p class="eyebrow" data-t="navGame">게임 둘러보기</p>
+      <div class="gallery-head">
+        <h2 id="game-title"><span data-t="style">나만의 슛을</span> <em data-t="shot">찾아보세요.</em></h2>
+        <div class="arrows">
+          <button data-dir="-1" data-label="prev" aria-label="이전 장면"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-dir="1" data-label="next" aria-label="다음 장면"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" role="group" aria-labelledby="game-title">
+        <button data-slide="replay" aria-pressed="true">슛 분석</button>
+        <button data-slide="aim">조준</button>
+        <button data-slide="post" id="post-cam"><i class="play"></i>골대 시점</button>
+        <button data-slide="knuckle"><i class="play"></i>무회전</button>
+        <button data-slide="dip"><i class="play"></i>드롭</button>
+        <button data-slide="reading">키퍼 경고</button>
+        <button data-slide="notebook">키퍼의 수첩</button>
+        <button data-slide="rival">오늘의 라이벌</button>
+        <button data-slide="cup">주간 컵</button>
+        <button data-slide="story">스토리</button>
+      </div>
+      <figure class="scene">
+        <div class="picture" id="gallery-media">
+          <button type="button" class="zoom" aria-label="게임 화면 크게 보기" data-label="zoom">
+            <img id="still" src="../img/ko-replay-1280.webp" width="1280" height="720" loading="lazy" alt="Blue Bolt in a replay with the shot contact point, speed and spin.">
+            <span class="open-video"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <video hidden width="1920" height="1080" muted playsinline controls preload="none" id="skill"></video>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span class="count">01 / 10</span>
+          <h3>어떻게 휘었을까?</h3>
+          <p>공에 발이 닿는 위치와 속도, 회전수를 리플레이에서 확인하세요. 마음에 드는 골은 분석 화면 그대로 영상으로 저장할 수 있습니다.</p>
+          <div id="angles" hidden>
+            <button id="freeze" type="button" aria-controls="skill" data-t="freeze">손끝에서 멈추기</button>
+            <button id="angle" type="button" aria-controls="skill">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h15l-4-4m5 12H5l4 4"/></svg>
+              <span>Post cam</span>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="stats wrap">
+    <div><b>32</b><span data-t="stages">스토리 스테이지</span></div>
+    <div><b>12</b><span data-t="players">키커</span></div>
+    <div><b>8</b><span data-t="balls">축구공</span></div>
+    <div><b>6</b><span data-t="types">슈팅 기술</span></div>
+  </div>
+  <section class="finish" aria-labelledby="last">
+    <img src="../img/celebration.webp" srcset="../img/celebration-900.webp 900w, ../img/celebration.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="900">
+    <div class="wrap">
+      <p class="eyebrow">Mirage FC</p>
+      <h2 id="last" data-t="yours">이젠 당신 차례.</h2>
+      <p data-t="last">0대 1로 뒤진 경기, 남은 기회는 세 번. 오늘의 라이벌을 상대로 역전에 도전하세요.</p>
+      <a id="install" class="badge" data-store="footer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dfooter%26utm_campaign%3Dfreekick044"><img src="../img/google-play-badge.png" width="564" height="168" alt="Google Play에서 다운로드" loading="lazy" data-alt="install"></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="logo" href="#top">FREEKICK</a>
+  <span>© Jayheo</span>
+  <a href="mailto:blankarchivehq@gmail.com">blankarchivehq@gmail.com</a>
+  <a href="https://ox8884.github.io/freekick-privacy/" data-t="privacy">개인정보처리방침</a>
+  <p data-t="ads">광고가 포함된 게임입니다. 한 번의 구매로 전면 광고를 없앨 수 있습니다. 보상형 광고는 선택 사항이며 포인트는 게임에서 획득합니다.</p>
+</footer>
+<dialog aria-labelledby="viewer-title" id="viewer">
+  <div class="viewer-nav">
+    <h2 id="viewer-title">FREEKICK</h2>
+    <button class="close" type="button" data-label="close" aria-label="닫기" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="viewer-media">
+    <img hidden alt="" width="1280" height="720">
+    <video controls playsinline preload="none" width="1920" height="1080" id="trailer">
+      <track kind="captions" label="English" srclang="en" src="../media/sounds-en.vtt">
+      <track kind="captions" label="한국어" srclang="ko" src="../media/sounds-ko.vtt">
+      <track kind="captions" label="Español" srclang="es" src="../media/sounds-es.vtt">
+      <track kind="captions" label="Português" srclang="pt-BR" src="../media/sounds-pt.vtt">
+    </video>
+  </div>
+  <p class="error" role="status" hidden></p>
+  <div class="viewer-actions">
+    <a class="youtube" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=plbvDxHwQg4">YouTube <svg aria-hidden="true"><use href="#go"/></svg></a>
+    <select id="quality" aria-label="영상 화질" data-label="quality">
+      <option value="auto" data-t="auto">자동</option><option value="1080">1080p60</option><option value="720">720p60</option><option value="540">540p60</option>
+    </select>
+    <a class="get" data-store="trailer" href="https://play.google.com/store/apps/details?id=com.jayheo.freekick&amp;referrer=utm_source%3Dox8884site%26utm_medium%3Dtrailer%26utm_campaign%3Dfreekick044"><span data-t="free">무료로 플레이</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+  </div>
+</dialog>
+</body>
+</html>

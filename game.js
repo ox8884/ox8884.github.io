@@ -3,7 +3,7 @@
 const translations = {
   "en": {
     "skip": "Skip to gameplay",
-    "navPlay": "Pick a corner",
+    "navPlay": "Take a kick",
     "navGame": "Inside the game",
     "free": "Play free",
     "sport": "3D free kick soccer",
@@ -14,6 +14,35 @@ const translations = {
     "offline": "Free on Android · Play offline",
     "live": "In-game footage",
     "s2": "Stage 2-2",
+    "kick": {
+      "tab": "Your kick",
+      "leadLine": "Five kicks.",
+      "endLine": "He remembers.",
+      "grip": "Drag from the ball to the goal and let go to shoot. On a keyboard, aim with the arrow keys, bend with A and D, and kick with Enter.",
+      "ready": ["Drag the ball.", "Point it at the goal and let go. Bend the drag to go round the wall."],
+      "again": ["Same keeper.", "He still knows where you like to shoot."],
+      "goal": [
+        "Goal!",
+        ["He dived left.", "He stayed in the middle.", "He dived right."]
+      ],
+      "beat": "He guessed the side, not the height.",
+      "saved": [
+        "Saved!",
+        ["That’s {n} of {of} to the left.", "That’s {n} of {of} down the middle.", "That’s {n} of {of} to the right."]
+      ],
+      "waiting": "He was waiting on that side.",
+      "wall": ["Into the wall.", "Bend the drag to go round it."],
+      "wide": ["Wide.", "Just past the post."],
+      "over": ["Over.", "Aim a little lower."],
+      "post": ["Off the post!", "So close."],
+      "done": ["He read you like a book.", "He’s getting to know you.", "Hard to read.", "Unreadable."],
+      "score": "{goals} of 5. He guessed your side on {read}.",
+      "retry": "Kick again",
+      "dare": "Challenge a friend",
+      "copied": "Link copied",
+      "dareText": "I scored {goals} of 5 against this keeper. Your turn.",
+      "friend": "Your friend scored {goals} of 5."
+    },
     "comeback": {
       "leadLine": "One kick.",
       "endLine": "To win.",
@@ -121,7 +150,7 @@ const translations = {
   },
   "ko": {
     "skip": "플레이 장면으로 건너뛰기",
-    "navPlay": "슈팅 방향 고르기",
+    "navPlay": "직접 차 보기",
     "navGame": "게임 둘러보기",
     "free": "무료로 플레이",
     "language": "언어 선택",
@@ -136,6 +165,35 @@ const translations = {
     "play": "장면 재생",
     "pause": "장면 일시 정지",
     "s2": "스테이지 2-2",
+    "kick": {
+      "tab": "직접 차기",
+      "leadLine": "다섯 번의 킥.",
+      "endLine": "키퍼는 기억한다.",
+      "grip": "공에서 골대 쪽으로 끌었다가 놓으면 찹니다. 키보드는 방향키로 겨누고 A와 D로 휘게 한 뒤 Enter로 찹니다.",
+      "ready": ["공을 끌어 보세요.", "골대를 향해 끌다가 놓으면 차요. 휘게 끌면 공이 벽을 돌아갑니다."],
+      "again": ["같은 키퍼예요.", "아까 어디로 찼는지 아직 기억하고 있어요."],
+      "goal": [
+        "골!",
+        ["키퍼는 왼쪽으로 갔어요.", "키퍼는 가운데 서 있었어요.", "키퍼는 오른쪽으로 갔어요."]
+      ],
+      "beat": "방향은 읽혔지만 높이에서 이겼어요.",
+      "saved": [
+        "막혔다!",
+        ["{of}번 중 {n}번을 왼쪽으로 찼어요.", "{of}번 중 {n}번을 가운데로 찼어요.", "{of}번 중 {n}번을 오른쪽으로 찼어요."]
+      ],
+      "waiting": "키퍼가 그쪽에서 기다리고 있었어요.",
+      "wall": ["벽!", "휘게 끌면 벽을 돌아갈 수 있어요."],
+      "wide": ["빗나갔다!", "골대 옆으로 나갔어요."],
+      "over": ["떴다!", "조금 낮게 겨눠 보세요."],
+      "post": ["골대!", "정말 아까웠어요."],
+      "done": ["완전히 읽혔어요.", "슬슬 읽히고 있어요.", "읽기 어려운 킥.", "읽히지 않는 한 방!"],
+      "score": "5번 중 {goals}골. 키퍼가 방향을 맞힌 건 {read}번.",
+      "retry": "다시 차기",
+      "dare": "친구에게 도전장",
+      "copied": "링크를 복사했어요",
+      "dareText": "이 키퍼한테 5번 차서 {goals}골 넣었어. 너는?",
+      "friend": "친구는 5번 중 {goals}골을 넣었어요."
+    },
     "comeback": {
       "leadLine": "한 골이면",
       "endLine": "역전.",
@@ -239,7 +297,7 @@ const translations = {
   },
   "es": {
     "skip": "Ir al juego",
-    "navPlay": "Elige el ángulo",
+    "navPlay": "Tira ahora",
     "navGame": "Por dentro",
     "free": "Juega gratis",
     "language": "Idioma",
@@ -254,6 +312,35 @@ const translations = {
     "play": "Reproducir jugada",
     "pause": "Pausar jugada",
     "s2": "Etapa 2-2",
+    "kick": {
+      "tab": "Tira tú",
+      "leadLine": "Cinco tiros.",
+      "endLine": "Él se acuerda.",
+      "grip": "Arrastra desde el balón hacia el arco y suelta para tirar. Con el teclado, apunta con las flechas, dale efecto con A y D, y tira con Enter.",
+      "ready": ["Arrastra el balón.", "Apunta al arco y suelta. Si curvas el trazo, el balón rodea la barrera."],
+      "again": ["El mismo portero.", "Todavía sabe hacia dónde te gusta tirar."],
+      "goal": [
+        "¡Gol!",
+        ["Se lanzó a la izquierda.", "Se quedó en el centro.", "Se lanzó a la derecha."]
+      ],
+      "beat": "Adivinó el lado, pero no la altura.",
+      "saved": [
+        "¡Atajada!",
+        ["Van {n} de {of} a la izquierda.", "Van {n} de {of} al centro.", "Van {n} de {of} a la derecha."]
+      ],
+      "waiting": "Te estaba esperando de ese lado.",
+      "wall": ["En la barrera.", "Curva el trazo para rodearla."],
+      "wide": ["Desviado.", "Pasó junto al poste."],
+      "over": ["Por arriba.", "Apunta un poco más abajo."],
+      "post": ["¡Al poste!", "Estuvo muy cerca."],
+      "done": ["Te leyó por completo.", "Ya te va conociendo.", "Difícil de leer.", "Indescifrable."],
+      "score": "{goals} de 5. Adivinó el lado en {read}.",
+      "retry": "Otra ronda",
+      "dare": "Reta a un amigo",
+      "copied": "Enlace copiado",
+      "dareText": "Le metí {goals} de 5 a este portero. ¿Y tú?",
+      "friend": "Tu amigo metió {goals} de 5."
+    },
     "comeback": {
       "leadLine": "Un gol",
       "endLine": "para ganar.",
@@ -357,7 +444,7 @@ const translations = {
   },
   "pt": {
     "skip": "Ir para a partida",
-    "navPlay": "Escolha o canto",
+    "navPlay": "Bata agora",
     "navGame": "Por dentro do jogo",
     "free": "Jogue grátis",
     "language": "Idioma",
@@ -372,6 +459,35 @@ const translations = {
     "play": "Reproduzir lance",
     "pause": "Pausar lance",
     "s2": "Fase 2-2",
+    "kick": {
+      "tab": "Bata você",
+      "leadLine": "Cinco cobranças.",
+      "endLine": "Ele lembra.",
+      "grip": "Arraste da bola até o gol e solte para chutar. No teclado, mire com as setas, dê efeito com A e D e chute com Enter.",
+      "ready": ["Arraste a bola.", "Mire no gol e solte. Se você curvar o traço, a bola contorna a barreira."],
+      "again": ["O mesmo goleiro.", "Ele ainda sabe onde você gosta de bater."],
+      "goal": [
+        "Gol!",
+        ["Ele pulou para a esquerda.", "Ele ficou no meio.", "Ele pulou para a direita."]
+      ],
+      "beat": "Ele acertou o lado, mas errou a altura.",
+      "saved": [
+        "Defendeu!",
+        ["Já são {n} de {of} na esquerda.", "Já são {n} de {of} no meio.", "Já são {n} de {of} na direita."]
+      ],
+      "waiting": "Ele já esperava desse lado.",
+      "wall": ["Na barreira.", "Curve o traço para contornar."],
+      "wide": ["Pra fora.", "Passou ao lado da trave."],
+      "over": ["Por cima.", "Mire um pouco mais baixo."],
+      "post": ["Na trave!", "Foi por pouco."],
+      "done": ["Ele leu todos os seus chutes.", "Ele já está conhecendo você.", "Difícil de ler.", "Indecifrável."],
+      "score": "{goals} de 5. Ele acertou o lado em {read}.",
+      "retry": "Bater de novo",
+      "dare": "Desafie um amigo",
+      "copied": "Link copiado",
+      "dareText": "Fiz {goals} de 5 contra este goleiro. E você?",
+      "friend": "Seu amigo fez {goals} de 5."
+    },
     "comeback": {
       "leadLine": "Um gol",
       "endLine": "pra virar.",
@@ -481,6 +597,8 @@ translations.uk = {
 }
 
 
+const ROOT = new URL('.', document.currentScript.src).href  // /ko/, /es/ and /pt/ use the same files
+const asset = path => ROOT + path
 const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
 const media = $('#viewer')
@@ -502,9 +620,12 @@ const challenges = all('[data-challenge]')
 const clock = $('.clock')
 const promptLine = $('#call p')
 const landing = new URLSearchParams(location.search)
-// Keep the three-kick challenge promised by previously shared links.
+// Links shared before the playable kick promised a clip: they still open on it.
 const oldMatch = landing.get('utm_campaign') === 'freekick042' || landing.get('utm_content') === 'gamedevpromotion'
-let comeback = (landing.get('challenge') || (oldMatch ? '2-2' : '90')) !== '2-2'
+const promised = landing.get('challenge') || (oldMatch ? '2-2' : landing.get('utm_campaign') === 'freekick043' ? '90' : 'kick')
+let mode = ['90', '2-2'].includes(promised) ? promised : 'kick'
+let comeback = mode !== '2-2'
+const friend = /^[0-5]$/.test(landing.get('beat') || '') ? landing.get('beat') : null
 let matchCopy
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const phone = matchMedia('(max-width: 700px)')
@@ -513,7 +634,7 @@ const limited = () => connection?.saveData || ['slow-2g','2g','3g'].includes(con
 const compact = () => phone.matches || limited()
 const videoIDs = { en:'tk0HOOm7crM', uk:'DEqCOCEKXAU', es:'311jvKme1Go', ko:'plbvDxHwQg4', pt:'S-1T3YJs0-w' }
 const regions = { en:'en-US', uk:'en-GB', ko:'ko-KR', es:'es-419', pt:'pt-BR' }
-const titles = { en:'FREEKICK: Unreadable Soccer', uk:'FREEKICK: Unreadable Football', ko:'프리킥 축구: 읽히지 않는 한 방', es:'Free Kick: Tiro Libre Fútbol', pt:'Free Kick: Cobrança de Falta' }
+const titles = { en:'Free Kick: Unreadable Soccer', uk:'Free Kick: Unreadable Football', ko:'프리킥 축구: 읽히지 않는 한 방', es:'Free Kick: Tiro Libre Fútbol', pt:'Free Kick: Cobrança de Falta' }
 const activeClips = new Map()
 const postSlide = slides.indexOf($('#post-cam'))
 let slide = location.hash === '#post-cam' ? postSlide : 0
@@ -525,7 +646,7 @@ let kickFinished = false
 
 function chooseLocale() {
   const url = new URL(location.href)
-  const code = url.searchParams.get('lang') || navigator.language || 'en'
+  const code = url.searchParams.get('lang') || document.documentElement.dataset.locale || navigator.language || 'en'
   if (code === 'en-GB' || url.searchParams.get('lang') === 'uk') return 'uk'
   const value = code.toLowerCase().split('-')[0]
   if (value === 'uk') return 'en'
@@ -538,16 +659,17 @@ function showLocale(code) {
   document.title = titles[code]
   language.value = code
   $('#lang-tag').textContent = code.toUpperCase()
-  all('[data-t]').forEach(el => { el.textContent = copy[el.dataset.t] })
+  const words = key => key.split('.').reduce((at, k) => at[k], copy)
+  all('[data-t]').forEach(el => { el.textContent = words(el.dataset.t) })
   all('[data-alt]').forEach(el => { el.alt = copy[el.dataset.alt] })
-  all('[data-label]').forEach(el => el.setAttribute('aria-label', copy[el.dataset.label]))
+  all('[data-label]').forEach(el => el.setAttribute('aria-label', words(el.dataset.label)))
   all('[data-watch], .youtube').forEach(link => { link.href = 'https://www.youtube.com/watch?v=' + videoIDs[code] })
   const referrer = landing.get('utm_source')
   const incoming = landing.get('utm_campaign')
   const previous = referrer === 'youtube' && incoming === 'freekick042'
   const current = incoming === 'freekick043' && ['youtube', 'reddit'].includes(referrer)
-  const source = previous || current ? referrer : 'ox8884site'
-  const campaign = previous ? 'freekick042' : 'freekick043'
+  const source = previous || current ? referrer : friend ? 'friend' : 'ox8884site'
+  const campaign = previous ? 'freekick042' : current ? 'freekick043' : 'freekick044'
   all('[data-store]').forEach(link => {
     const url = new URL(link.href)
     const tag = new URLSearchParams({ utm_source: source, utm_medium: link.dataset.store, utm_campaign: campaign, utm_content: code })
@@ -577,7 +699,7 @@ function stopAndUnload(video) {
 }
 function sourceFor(name, small) {
   const version = { post:'43.1', comeback:'43.2' }[name] || '42'
-  return 'media/' + name + (small ? '-720' : '') + '.mp4?v=' + version
+  return asset('media/' + name + (small ? '-720' : '') + '.mp4?v=' + version)
 }
 function syncToggle(video) {
   const toggle = activeClips.get(video).toggle
@@ -590,12 +712,18 @@ const kickLength = 131 / 60
 const holdFrames = [119, 248, 368]
 const bar = $('.seek i')
 function showChallenge() {
-  matchCopy = comeback ? copy.comeback : copy
-  challenges.forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.challenge === '90') === comeback)))
+  const playable = mode === 'kick'
+  matchCopy = playable ? copy.kick : comeback ? copy.comeback : copy
+  challenges.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.challenge === mode)))
+  all('[data-kick]').forEach(el => { el.hidden = !playable })
+  all('[data-clip]').forEach(el => { el.hidden = playable })
+  $('.match-screen').classList.toggle('live', playable)
+  kick.show(playable)
   $('#match-title span').textContent = matchCopy.leadLine
   $('#match-title em').textContent = matchCopy.endLine
+  if (playable) return sayKick(...said)
   read.setAttribute('aria-label', matchCopy.readAlt)
-  read.poster = comeback ? 'media/comeback.jpg?v=43.2' : 'media/read.jpg?v=42'
+  read.poster = asset('media/' + (comeback ? 'comeback' : 'read') + '.webp')
   // The left button always aims left. Only the opening goal changes sides.
   choices.forEach((btn, i) => {
     const repeat = comeback ? i === 0 : i === 1
@@ -605,17 +733,18 @@ function showChallenge() {
   showKick()
 }
 challenges.forEach(btn => btn.addEventListener('click', () => {
-  const next = btn.dataset.challenge === '90'
-  if (next === comeback) return
+  const next = btn.dataset.challenge
+  if (next === mode) return
   cancelAnimationFrame(progressFrame)
   stopAndUnload(read)
-  comeback = next
+  mode = next
+  comeback = next !== '2-2'
   chapter = 0
   kickFinished = false
   activeClips.get(read).manual = null
   bar.style.transform = 'scaleX(0)'
   const url = new URL(location.href)
-  url.searchParams.set('challenge', btn.dataset.challenge)
+  url.searchParams.set('challenge', next)
   url.hash = 'match'
   if (location.protocol !== 'file:') history.replaceState(null, '', url)
   showChallenge()
@@ -673,7 +802,7 @@ read.addEventListener('pause', () => {
 function playClip(video) {
   const state = activeClips.get(video)
   if (!video.hasAttribute('src') || video.error) {
-    video.src = video === teaser ? 'media/teaser.mp4?v=43' : sourceFor(comeback ? 'comeback' : 'read', compact())
+    video.src = video === teaser ? asset('media/teaser.mp4?v=43') : sourceFor(comeback ? 'comeback' : 'read', compact())
   }
   if (video.ended) video.currentTime = 0
   state.blocked = false
@@ -752,6 +881,10 @@ function playKick(index) {
 }
 chapters.forEach((btn, i) => btn.addEventListener('click', () => playKick(i)))
 choices.forEach(btn => btn.addEventListener('click', () => playKick(Number(btn.dataset.choice))))
+// A phone has no preview: its picture is only fetched where it shows.
+const showPreview = () => { if (!phone.matches) teaser.poster = asset('media/teaser.webp') }
+showPreview()
+phone.addEventListener('change', showPreview)
 for (const query of [motion,phone]) query.addEventListener('change',refreshClips)
 connection?.addEventListener?.('change',refreshClips)
 document.addEventListener('visibilitychange', () => {
@@ -804,17 +937,17 @@ function showSlide(next, requested = true) {
   if (clip) {
     skill.setAttribute('aria-label', label + '. ' + caption)
     skill.preload = post ? 'metadata' : 'none'
-    skill.poster = 'media/' + name + '.jpg?v=' + (post ? '43.1' : '42')
+    skill.poster = asset('media/' + name + '.webp')
     skill.src = sourceFor(name, compact())
     syncAngles()
     if (requested) skill.play().catch(() => {})
   } else {
     const prefix = ['en','uk'].includes(locale) ? '' : locale + '-'
-    const base = 'img/' + prefix + name + '-'
+    const base = asset('img/' + prefix + name + '-')
     still.alt = label + '. ' + caption
     still.sizes = '(min-width: 1500px) 900px, (min-width: 901px) 57vw, 92vw'
-    still.srcset = base + '800.jpg?v=42 800w, ' + base + '1280.jpg?v=42 1280w'
-    still.src = base + '1280.jpg?v=42'
+    still.srcset = base + '800.webp 800w, ' + base + '1280.webp 1280w'
+    still.src = base + '1280.webp'
   }
 }
 window.addEventListener('hashchange', () => {
@@ -888,7 +1021,7 @@ function stream(time = 0, autoplay = true, height = trailerHeight()) {
     if (time > 0) movie.currentTime = Math.min(time, movie.duration)
   }
   const suffix = height === 1080 ? '' : '-' + height
-  movie.src = 'media/trailer-' + locale + suffix + '.mp4?v=42'
+  movie.src = asset('media/trailer-' + locale + suffix + '.mp4?v=42')
   if (autoplay) movie.play().catch(() => {})
   else movie.load()
 }
@@ -903,7 +1036,7 @@ function openViewer(isFilm) {
   filmError.hidden = true
   $('#viewer-title').textContent = isFilm ? copy.trailer : $('.scene h3').textContent
   if (isFilm) {
-    movie.poster = 'media/cover-' + locale + '.jpg'
+    movie.poster = asset('media/cover-' + locale + '.jpg')
     movie.setAttribute('aria-label',copy.trailer)
   } else {
     large.src = $('#still').src
@@ -928,5 +1061,46 @@ media.addEventListener('close', () => {
   stopAndUnload(movie)
   large.removeAttribute('src')
   refreshClips()
+})
+
+// --- the playable kick (kick.js) and what is said about it
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key])
+const dareButton = $('#dare')
+let said = ['ready', { round:0 }]
+function sayKick(what, info) {
+  said = [what, info]
+  if (mode !== 'kick') return ''
+  const words = copy.kick
+  let [title, line] = words[what] || []
+  if (what === 'ready' && info.round) [title, line] = words.again
+  else if (what === 'ready' && friend) title = fill(words.friend, { goals:friend })
+  if (what === 'goal') line = info.read ? words.beat : line[info.keeper + 1]
+  if (what === 'saved') line = info.same > 1 ? fill(line[info.side + 1], { n:info.same, of:info.of }) : words.waiting
+  const over = what === 'done'
+  if (over) {
+    title = words.done[Math.max(info.goals - 2, 0) + (info.goals === 2 ? 1 : 0)]
+    line = fill(words.score, info)
+  }
+  $('#call h3').textContent = title
+  promptLine.textContent = line
+  $('.kick-actions').hidden = !over
+  dareButton.lastElementChild.textContent = words.dare
+  return title
+}
+const kick = createKick({ canvas:$('#pitch'), grip:$('#grip'), tally:$('.tally'), say:sayKick, asset, still:() => motion.matches })
+$('#again').addEventListener('click', () => {
+  kick.start()
+  const box = $('.match-screen').getBoundingClientRect()
+  if (box.top < 0 || box.bottom > innerHeight) $('.match-screen').scrollIntoView({ block:'center', behavior:'instant' })
+})
+dareButton.addEventListener('click', async () => {
+  const folder = ['ko','es','pt'].includes(locale) ? locale + '/' : ''
+  const url = ROOT + folder + '?beat=' + kick.goals + (locale === 'uk' ? '&lang=uk' : '') + '#match'
+  const text = fill(copy.kick.dareText, { goals:kick.goals })
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ text, url }).catch(() => {})
+  try {
+    await navigator.clipboard.writeText(text + ' ' + url)
+    dareButton.lastElementChild.textContent = copy.kick.copied
+  } catch { prompt(copy.kick.dare, url) }
 })
 showLocale(chooseLocale())

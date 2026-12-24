@@ -3,7 +3,7 @@
   font-style: italic;
   font-weight: 800;
   font-display: swap;
-  src: url("fonts/barlow-extra-italic.woff2") format("woff2");
+  src: url("fonts/barlow-latin.woff2") format("woff2");
 }
 :root {
   color-scheme: dark;
@@ -153,6 +153,24 @@ h1 span,h1 em { display: block }
 .match-screen::before { position: absolute; content: ""; width: 30%; height: 1.15rem; top: -.62rem; left: 3.5%; transform: skewX(-28deg); background: var(--gold); z-index: -1 }
 .section video, .picture img { border-radius: inherit }
 .match-screen video { cursor: pointer; height: 100% }
+.match-screen.live { aspect-ratio: 16/10 }
+.pitch { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: linear-gradient(#0b1a35 40%,#2a7a44 40%) }
+.pitch canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity var(--motion) }
+.pitch canvas.ready { opacity: 1 }
+/* Only the ball's end of the pitch takes the finger, so the page still scrolls from the rest of it. */
+#grip { position: absolute; bottom: 0; left: 50%; width: min(64%,24rem); height: 40%; transform: translateX(-50%); touch-action: none; cursor: grab; border-radius: .48rem }
+#grip:active { cursor: grabbing }
+#grip:focus-visible { outline-offset: -6px }
+.tally { position: absolute; top: .95rem; left: 1rem; display: flex; gap: .38rem; padding: .42rem .55rem; border-radius: 1rem; background: #081025c4; pointer-events: none }
+.tally i { width: .8rem; height: .8rem; border-radius: 50%; border: 2px solid #ffffff70 }
+.tally .now { border-color: var(--gold) }
+.tally .in { background: var(--gold); border-color: var(--gold) }
+.tally .out { border-color: var(--white); background: linear-gradient(45deg,transparent 41%,var(--white) 41% 59%,transparent 59%) }
+.kick-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem }
+.kick-actions .get { min-height: 46px }
+.kick-actions button { display: flex; align-items: center; gap: .45rem; min-height: 46px; padding: .6rem .95rem; border: 1px solid #7889a4; border-radius: .38rem; font-size: .94rem; font-weight: 700; transition: border-color var(--motion) }
+.kick-actions button:hover { border-color: var(--gold) }
+.kick-actions button svg { width: 1.05rem; height: 1.05rem }
 .clock { white-space: pre; font-size: 1rem; line-height: 1.25; top: 1rem; left: 1.1rem; padding: .34rem .7rem; background: #081025df; color: var(--white); border-left: 4px solid var(--gold) }
 .seek { position: absolute; bottom: 0; width: 100%; height: 4px; overflow: hidden; background: #fff3; border-radius: 0 0 .5rem .5rem; pointer-events: none }
 .seek i { display: block; width: 100%; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left }
@@ -201,6 +219,9 @@ h1 span,h1 em { display: block }
 footer { flex-wrap: wrap; gap: 1rem 2rem; color: var(--sub); font-size: .87rem; padding-block: 2.8rem }
 footer .logo { font-size: 1.5rem; color: var(--white) }
 footer p { width: 100%; border-top: 1px solid var(--line); padding-top: 1.2rem; font-size: .82rem }
+.lost { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.6rem; min-height: 100vh; min-height: 100dvh }
+.lost .logo { margin-right: 0 }
+.lost h1 { margin: 0; font-size: clamp(3.6rem,13vw,8rem) }
 body:has(dialog[open]) { overflow: hidden }
 dialog { width: min(92vw, 78rem, calc((100dvh - 10rem) * 16 / 9)); max-width: none; max-height: calc(100dvh - 1rem); padding: 0; background: #081326; color: var(--white); border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 20px 90px #0009 }
 dialog::backdrop { background: #020714eb }
@@ -224,6 +245,7 @@ dialog::backdrop { background: #020714eb }
 }
 @media (max-aspect-ratio: 5/4) { dialog { width: 96vw } }
 @media (max-height: 550px) and (orientation: landscape) {
+  .match-screen.live { width: min(100%, calc((100dvh - 2rem) * 1.6)); margin-inline: auto }
   dialog[open] {
     display: grid;
     grid-template-columns: minmax(0,1fr) 7.25rem;
@@ -278,7 +300,8 @@ dialog::backdrop { background: #020714eb }
 }
 @media (max-width: 700px) {
   :root { --bar: 4.2rem; --side: clamp(1.08rem,5vw,2rem); --pad: 3.4rem }
-  .mast { position: relative; background: #080f20 }
+  html { scroll-padding-top: calc(var(--bar) + .5rem) }
+  .mast { position: sticky; background: #080f20 }
   .logo { font-size: 1.5rem; gap: .53rem }
   .logo img { width: 36px }
   .logo small { letter-spacing: .11em; margin-top: .25rem }
@@ -309,8 +332,11 @@ dialog::backdrop { background: #020714eb }
   h2,.intro h2 { font-size: clamp(2.55rem,9.8vw,3.8rem) }
   :lang(ko) h2:not(#viewer-title) { font-size: clamp(2rem,8.25vw,3.65rem) }
   .section h2 { margin-top: .75rem }
-  .match { border-top: 1px solid var(--line) }
+  .match { border-top: 1px solid var(--line); padding-top: 1.6rem }
   .match-screen { margin-block: 1.85rem 1.4rem }
+  .match-screen.live { aspect-ratio: 9/10; margin-top: 1.5rem }
+  .live ~ .duel #call { min-height: 5rem }
+  .tally { top: .6rem; left: .6rem }
   .clock { font-size: .85rem; top: .5rem; left: .58rem }
   .match-screen .toggle { bottom: .7rem; left: .65rem; height: 44px; width: 44px; font-size: .93rem }
   .choices { gap: .65rem }
